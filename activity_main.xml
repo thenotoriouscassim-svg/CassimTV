@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:focusable="false">
+
+    <!-- TOP BAR -->
+    <LinearLayout
+        android:id="@+id/topbar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:paddingStart="48dp"
+        android:paddingEnd="48dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/logo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CassimTV"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/gold"
+            android:fontFamily="sans-serif-condensed"
+            android:letterSpacing="-0.03"
+            android:shadowColor="@color/gold"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="12"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <TextView
+            android:id="@+id/clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="@color/dim"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:layout_marginEnd="20dp"/>
+
+        <TextView
+            android:id="@+id/avatar"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:text="C"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:background="@drawable/avatar_bg"/>
+
+    </LinearLayout>
+
+    <!-- HERO BANNER -->
+    <FrameLayout
+        android:id="@+id/hero"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginEnd="48dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/hero_bg"
+        android:focusable="true"
+        android:clickable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="18dp"
+            android:background="@color/gold"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="▶  CONTINUE WATCHING"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/bg"
+                android:letterSpacing="0.12"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/hero_gradient">
+
+            <TextView
+                android:id="@+id/hero_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Severance — Season 2, Episode 4"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/text"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/hero_meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="★ 8.7  ·  2026  ·  Sci-Fi Thriller  ·  47 min remaining"
+                android:textSize="12sp"
+                android:textColor="@color/dim"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_resume"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="▶  Resume"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/gold"
+                    android:textColor="@color/bg"
+                    android:layout_marginEnd="10dp"
+                    android:focusable="true"/>
+
+                <Button
+                    android:id="@+id/btn_info"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="ℹ  More Info"
+                    android:textSize="13sp"
+                    android:backgroundTint="@color/surface2"
+                    android:textColor="@color/text"
+                    android:focusable="true"/>
+
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- SCROLLABLE ROWS -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="48dp"
+        android:paddingEnd="48dp"
+        android:paddingBottom="16dp"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- YOUR APPS -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="YOUR APPS"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/dim"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/apps_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:focusable="false"/>
+
+            <!-- CONTINUE WATCHING -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CONTINUE WATCHING"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/dim"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/continue_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:focusable="false"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

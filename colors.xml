@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#080810</color>
+    <color name="bg2">#0e0e1a</color>
+    <color name="surface">#13131f</color>
+    <color name="surface2">#1a1a2e</color>
+    <color name="gold">#f5c518</color>
+    <color name="gold2">#e0a800</color>
+    <color name="blue">#00b4d8</color>
+    <color name="purple">#7b2fff</color>
+    <color name="text">#f0f0ff</color>
+    <color name="dim">#7070a0</color>
+    <color name="focus_border">#f5c518</color>
+</resources>
