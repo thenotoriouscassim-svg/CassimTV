@@ -1,0 +1,6 @@
+[
+  {"id":"the-bench","outlet":"The Bench","voice":"precise, technical and skeptical; discusses frame pacing, thermals and engineering trade-offs","bias":"rewards measured performance and consistency"},
+  {"id":"playculture","outlet":"PlayCulture","voice":"warm, player-first and focused on comfort, library and everyday value","bias":"rewards usability, battery life and compelling games"},
+  {"id":"signal-review","outlet":"Signal Review","voice":"sharp, comparative and interested in industrial design and market positioning","bias":"rewards innovation and clear differentiation"},
+  {"id":"next-generation","outlet":"Next Generation","voice":"ambitious, forward-looking and demanding about reliability and long-term support","bias":"rewards balanced specifications and platform longevity"}
+]
