@@ -61,7 +61,7 @@ export function closeMonth(state,balance) {
     const quality=clamp(reviews.length?baseQuality*.75+reviewAverage*.25:baseQuality,15,100);
     const priceFactor=clamp(1.35-(Number(product.price)||399)/650,.25,1.35);
     const retailPartner=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="retail");
-    const demandBoost=retailPartner?1.15:1;
+    const demandBoost=(retailPartner?1.15:1)*(Number(state.marketingBoost)||1);
     const demand=Math.max(1,round((state.fans*.035+18)*(quality/65)*priceFactor*demandBoost));
     const sold=Math.min(Number(product.inventory)||0,demand);
     const income=sold*(Number(product.price)||0);
@@ -78,6 +78,7 @@ export function closeMonth(state,balance) {
   state.month++;
   if(state.month>12){state.month=1;state.year++;state.fans=round(state.fans*1.08);state.news.push("A new year begins. Consumer expectations and technology continue to evolve.");}
   state.lastMonth={operatingCost,revenue,subscriptionRevenue,totalSold,net:revenue-operatingCost};
+  state.marketingBoost=1;
   state.news.push(`Month closed: ${moneyLabel(revenue)} sales revenue, ${moneyLabel(operatingCost)} operating costs, ${totalSold.toLocaleString()} units sold.`);
   for(const line of sales)state.news.push(line+".");
   return state.lastMonth;
