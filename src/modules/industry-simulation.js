@@ -1,3 +1,4 @@
+import { advanceGameProjects } from "./game-studio.js";
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const round=n=>Math.round(Number(n)||0);
 
@@ -43,9 +44,11 @@ export function manufactureUnits(state,productId,units=500) {
 export function closeMonth(state,balance) {
   const payroll=state.employees.length*balance.monthlyCosts.employee;
   const office=balance.monthlyCosts.officeBase*state.office;
-  const operatingCost=payroll+office;
-  if(state.cash<operatingCost)throw new Error("Insufficient funds to cover monthly operations.");
-  state.cash-=operatingCost;
+  const developmentCost=(state.gameProjects||[]).filter(p=>p.status==="In development").reduce((sum,p)=>sum+(Number(p.monthlyCost)||0),0);
+  const operatingCost=payroll+office+developmentCost;
+  if(state.cash<operatingCost)throw new Error("Insufficient funds to cover operations and active game development.");
+  advanceGameProjects(state);
+  state.cash-=payroll+office;
   let revenue=0,totalSold=0;
   const sales=[];
   for(const product of state.products.filter(p=>p.stage==="Live")) {
