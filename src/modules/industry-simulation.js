@@ -72,7 +72,9 @@ export function closeMonth(state,balance) {
     const priceFactor=clamp(1.35-(Number(product.price)||399)/650,.25,1.35);
     const retailPartner=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="retail");
     const campaign=state.marketingCampaign;
-    const campaignBoost=campaign&&campaign.productId===product.id?Number(campaign.multiplier)||1:1;
+    const regionBoost=campaign?({"north-america":1.1,europe:1.05,asia:1.12,"south-america":.96,africa:.92}[campaign.region]||1):1;
+    const typeBoost=campaign?(campaign.type==="competitive"?1.08:campaign.type==="launch"?1.05:1):1;
+    const campaignBoost=campaign&&campaign.productId===product.id?(Number(campaign.multiplier)||1)*regionBoost*typeBoost:1;
     const demandBoost=(retailPartner?1.15:1)*(Number(state.marketingBoost)||1)*campaignBoost;
     const demand=Math.max(1,round((state.fans*.035+18)*(quality/65)*priceFactor*demandBoost));
     const sold=Math.min(Number(product.inventory)||0,demand);
