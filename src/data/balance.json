@@ -1,0 +1,20 @@
+{
+  "startingCash": 2500000,
+  "startingFans": 1200,
+  "startingYear": 1985,
+  "startingMonth": 1,
+  "officeLevels": [
+    {"level":1,"name":"Garage Studio","cost":0,"capacity":5},
+    {"level":2,"name":"Creative Loft","cost":250000,"capacity":12},
+    {"level":3,"name":"Development House","cost":900000,"capacity":28},
+    {"level":4,"name":"Technology Campus","cost":3200000,"capacity":60},
+    {"level":5,"name":"Innovation Tower","cost":11000000,"capacity":120},
+    {"level":6,"name":"Global Headquarters","cost":38000000,"capacity":250}
+  ],
+  "reviewWeights": {
+    "performance":0.22,"value":0.18,"thermals":0.10,"noise":0.06,
+    "battery":0.10,"reliability":0.14,"library":0.12,"stability":0.08
+  },
+  "monthlyCosts": {"employee":4200,"officeBase":8500,"researchBase":12000},
+  "launch": {"baseMarketingCost":45000,"baseUnits":10000}
+}
