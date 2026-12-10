@@ -20,15 +20,25 @@ export function launchProduct(state,productId) {
   const total=marketing+production;
   if(state.cash<total)throw new Error("Not enough capital for launch marketing and the first 300 units.");
   state.cash-=total;
-  product.stage="Live";
-  state.storeOpen=true;
+  product.stage="Ready for presentation";
   product.unitCost=unitCost;
   product.inventory=(Number(product.inventory)||0)+openingStock;
   product.unitsSold=Number(product.unitsSold)||0;
   product.lifetimeRevenue=Number(product.lifetimeRevenue)||0;
   product.launchMonth={year:state.year,month:state.month};
-  state.news.push(`${product.name} launched with ${openingStock.toLocaleString()} units in stock.`);
+  state.news.push(`${product.name} is ready for its official product presentation.`);
   return {marketing,production,openingStock,unitCost};
+}
+
+export function publishProduct(state,productId) {
+  const product=state.products.find(p=>String(p.id)===String(productId));
+  if(!product)throw new Error("Product not found.");
+  if(product.stage!=="Ready for presentation")throw new Error("This product is not awaiting presentation.");
+  product.stage="Live";
+  state.storeOpen=true;
+  product.launchMonth={year:state.year,month:state.month};
+  state.news.push(product.name+" has been officially unveiled and is now available in the store.");
+  return product;
 }
 
 export function manufactureUnits(state,productId,units=500) {
