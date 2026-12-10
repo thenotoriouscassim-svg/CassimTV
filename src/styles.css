@@ -102,3 +102,10 @@
 .contract-card>strong{color:#d9bd83;font-size:10px}
 .contract-card .game-btn{margin-left:auto}
 @media(max-width:720px){.contract-card .game-btn{width:100%;margin-left:0}}
+
+
+/* Reference artwork: original isometric office sprite extracted from the supplied APK. */
+.scene-sky{background-color:#111b27;background-image:url("./assets/original-office.webp");background-repeat:no-repeat;background-position:center bottom;background-size:auto 100%;border-color:#60788a}
+.scene-window,.office-floor{display:none}
+.scene-title{top:14px;left:18px;padding:8px 12px;background:#0a1722c9;border:1px solid #536d80}
+.scene-title b{font-size:17px}
