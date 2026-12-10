@@ -6,10 +6,13 @@
       "Case & finish",
       "CPU",
       "GPU",
-      "Memory",
+      "RAM",
       "Storage",
-      "Cooling & power",
+      "Cooling",
+      "Sound",
       "Connectivity & media",
+      "Drive support",
+      "Additional functions",
       "Price & production"
     ],
     "styles": [
@@ -33,20 +36,25 @@
       "RAM",
       "Storage",
       "Cooling",
-      "Connectivity & media"
+      "Sound",
+      "Connectivity & media",
+      "Drive support",
+      "Additional functions"
     ]
   },
   "gamepad": {
     "label": "Gamepad",
     "pages": [
       "Identity",
-      "Shape & shell",
+      "Case & finish",
       "Grip materials",
-      "Buttons & sticks",
+      "Controls",
       "Triggers",
       "Sensors & haptics",
       "Battery",
       "Wireless & ports",
+      "Audio",
+      "Additional functions",
       "Price & production"
     ],
     "styles": [
@@ -69,20 +77,26 @@
       "Triggers",
       "Sensors & haptics",
       "Battery",
-      "Wireless & ports"
+      "Wireless & ports",
+      "Audio",
+      "Additional functions"
     ]
   },
   "handheld": {
     "label": "Handheld",
     "pages": [
       "Identity",
-      "Form factor",
+      "Case & finish",
       "Display",
-      "CPU & GPU",
+      "CPU",
+      "GPU",
       "Memory & storage",
-      "Battery & cooling",
+      "Battery",
+      "Cooling",
       "Controls",
       "Wireless & audio",
+      "Camera",
+      "Storage expansion",
       "Price & production"
     ],
     "styles": [
@@ -103,24 +117,32 @@
     ],
     "subsystems": [
       "Display",
-      "CPU & GPU",
+      "CPU",
+      "GPU",
       "Memory & storage",
       "Battery",
+      "Cooling",
       "Controls",
-      "Wireless & audio"
+      "Wireless & audio",
+      "Camera",
+      "Storage expansion"
     ]
   },
   "vr": {
     "label": "VR headset",
     "pages": [
       "Identity",
-      "Visor design",
+      "Case & finish",
       "Display & lenses",
       "Compute",
-      "Tracking cameras",
+      "Tracking",
       "Sensors & audio",
       "Comfort & cooling",
       "Connectivity",
+      "Battery & power",
+      "Camera",
+      "Spatial audio",
+      "Input controls",
       "Price & production"
     ],
     "styles": [
@@ -143,7 +165,11 @@
       "Tracking",
       "Sensors & audio",
       "Comfort & cooling",
-      "Connectivity"
+      "Connectivity",
+      "Battery & power",
+      "Camera",
+      "Spatial audio",
+      "Input controls"
     ]
   }
 }
