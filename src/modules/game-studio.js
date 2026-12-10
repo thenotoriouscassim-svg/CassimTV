@@ -4,12 +4,12 @@ const SCALE={
   AAA:{monthlyCost:135000,marketing:220000,price:64,work:260,baseUnits:4200}
 };
 const round=n=>Math.round(Number(n)||0);
-export function createGameProject(state,{name,genre,scale="Indie"}) {
+export function createGameProject(state,{name,genre,scale="Indie",configuration={}}) {
   const title=String(name||"").trim();
   if(!title)throw new Error("A game title is required.");
   if(!SCALE[scale])throw new Error("Choose a valid game scale.");
   if((state.gameProjects||[]).some(p=>p.name.toLowerCase()===title.toLowerCase()))throw new Error("A project with that title already exists.");
-  const project={id:String(Date.now()),name:title,genre,scale,status:"In development",progress:0,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.length)))};
+  const project={id:String(Date.now()),name:title,genre,scale,configuration,status:"In development",progress:0,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.length)))};
   state.gameProjects=state.gameProjects||[];
   state.gameProjects.push(project);
   state.news.push("Development started on "+title+".");
