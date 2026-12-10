@@ -55,7 +55,10 @@ export function closeMonth(state,balance) {
   let revenue=0,totalSold=0;
   const sales=[];
   for(const product of state.products.filter(p=>p.stage==="Live"&&state.storeOpen)) {
-    const quality=clamp(Number(product.spec?.performance||40)*.45+Number(product.spec?.reliability||60)*.3+Number(product.spec?.value||55)*.25,15,100);
+    const baseQuality=clamp(Number(product.spec?.performance||40)*.45+Number(product.spec?.reliability||60)*.3+Number(product.spec?.value||55)*.25,15,100);
+    const reviews=product.reviews||[];
+    const reviewAverage=reviews.length?reviews.reduce((sum,review)=>sum+(Number(review.score)||0),0)/reviews.length:baseQuality;
+    const quality=clamp(reviews.length?baseQuality*.75+reviewAverage*.25:baseQuality,15,100);
     const priceFactor=clamp(1.35-(Number(product.price)||399)/650,.25,1.35);
     const retailPartner=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="retail");
     const demandBoost=retailPartner?1.15:1;
