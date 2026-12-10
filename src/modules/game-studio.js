@@ -50,7 +50,7 @@ export function publishGame(state,projectId) {
   const quality=Math.max(20,Number(project.quality)||50);
   const publisher=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="publishing");
   const ipBonus=project.licensedIp?1.2:1;
-  const platformBonus=project.platform==="PC"?1.08:project.platform==="VR"?.92:1;
+  const platformBonus=project.platform==="PC"?1.08:project.platform==="VR" ? 0.92 : 1;
   const cloudBonus=(state.contracts||[]).some(x=>x.id==="software-cloud")?1.08:1;
   const units=round(terms.baseUnits*(quality/65)*(1+state.fans/25000)*(publisher?1.1:1)*ipBonus*cloudBonus*platformBonus);
   const retailPrice=Math.max(1,Number(project.configuration?.price)||terms.price);
