@@ -58,3 +58,9 @@
 .jarvis-advisor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#9ed6ff;font-size:11px;letter-spacing:1.2px}
 .jarvis-advisor p{font-size:12px;line-height:1.55;color:#e2edf4;margin:12px 0}
 .jarvis-advisor>small{font-size:8px;letter-spacing:1px;color:#809db0}
+
+
+.news-entry{display:flex;gap:12px;padding:13px 8px;border-bottom:1px solid #354e62;align-items:flex-start}
+.news-entry-mark{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;background:#21394b;border:1px solid #58758b;color:#d8b978;font-size:10px;font-weight:800}
+.news-entry small{font-size:8px;letter-spacing:1px;color:#83a8c0}
+.news-entry p{margin:5px 0 0;color:#e0e9ef;font-size:11px;line-height:1.5}
