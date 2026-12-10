@@ -8,7 +8,7 @@ import { createGameProject, publishGame } from "./modules/game-studio.js";
 const KEY="console-empire-save-v2";
 const fresh=()=>({company:"Nova Interactive",country:"South Africa",player:"Founder",role:"CEO",cash:balance.startingCash,fans:balance.startingFans,year:balance.startingYear,month:balance.startingMonth,office:1,employees:[{id:1,name:"Mika Chen",role:"Designer",skill:62},{id:2,name:"Ethan Cole",role:"Engineer",skill:58},{id:3,name:"Amara Dlamini",role:"Programmer",skill:65}],products:[],gameProjects:[],research:[],contracts:[],engines:[],storeOpen:false,subscription:false,settings:{music:true,sound:true},news:["A new company has entered the console industry."],lastMonth:null,started:false});
 let state=load(),page=state.started?"office":"title",subpage="",draft=null,gameDraft=null,toastTimer;
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");return {...fresh(),...s,employees:s.employees||fresh().employees,products:s.products||[],gameProjects:s.gameProjects||[],research:s.research||[]}}catch{return fresh()}}
+function load(){try{const base=fresh(),s=JSON.parse(localStorage.getItem(KEY)||"{}");return {...base,...s,employees:s.employees||base.employees,products:s.products||[],gameProjects:s.gameProjects||[],research:s.research||[],contracts:s.contracts||[],engines:s.engines||[],settings:{...base.settings,...(s.settings||{})},news:s.news||base.news}}catch{return fresh()}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
 function money(v){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(Number(v)||0)}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -30,6 +30,7 @@ window.addEventListener("resize",fit);
 function panel(title,body,cls=""){return `<section class="game-panel ${cls}"><div class="panel-title"><b>${title}</b><span>—</span></div>${body}</section>`}
 function btn(label,act,kind="blue"){return `<button class="game-btn ${kind}" data-action="${act}">${label}</button>`}
 function render(){
+ const frame=document.querySelector("#gameFrame");if(frame)frame.classList.toggle("title-mode",page==="title"||page==="menu");
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  const title=({title:"CONSOLE TYCOON",menu:"MAIN MENU","company-setup":"NEW COMPANY",office:"COMPANY HEADQUARTERS",employees:"EMPLOYEE MANAGEMENT",consoles:"MY CONSOLES",gamedev:"GAME DEVELOPMENT",contracts:"CONTRACTS & LICENSING",store:"MY STORE",marketing:"MARKETING DEPARTMENT",research:"RESEARCH & DEVELOPMENT",ratings:"REVIEWS & RATINGS",statistics:"COMPANY STATISTICS",settings:"GAME SETTINGS",engine:"GAME ENGINE LABORATORY","store-settings":"STORE MANAGEMENT",subscription:"SUBSCRIPTION SERVICE"})[page]||"COMPANY";
  document.querySelector("#screenTitle").textContent=title;document.querySelector("#crumb").textContent="COMPANY MANAGEMENT / "+page.toUpperCase();
