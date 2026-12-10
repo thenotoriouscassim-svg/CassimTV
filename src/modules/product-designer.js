@@ -19,10 +19,15 @@ export function partsForSubsystem(family,subsystem,year) {
     "homeConsole|GPU": ["GPU"],
     "homeConsole|Connectivity & media": ["Connectivity & media"],
     "gamepad|Sensors & haptics": ["Sensors & haptics", "Haptics"],
-    "handheld|CPU & GPU": ["CPU", "GPU"],
+    "handheld|CPU": ["CPU"],
+    "handheld|GPU": ["GPU"],
     "handheld|Memory & storage": ["Memory & storage", "Memory", "Storage"],
     "vr|Display & lenses": ["Display & lenses", "Optics"],
-    "vr|Tracking": ["Tracking", "Sensors"]
+    "vr|Tracking": ["Tracking", "Sensors"],
+    "vr|Battery & power": ["Battery & power"],
+    "vr|Camera": ["Camera"],
+    "vr|Spatial audio": ["Spatial audio"],
+    "vr|Input controls": ["Input controls"]
   };
   const categories=aliases[`${family}|${subsystem}`]||[subsystem];
   return availableParts(family,year).filter(part=>categories.includes(part.category));
