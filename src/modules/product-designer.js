@@ -74,7 +74,7 @@ export function createProduct({id=Date.now(),name,family,year=1985,price=399,sty
       performance:Math.round(Math.min(100,performance)),
       reliability:Math.round(reliability),
       thermals:Math.round(Math.max(0,Math.min(100,78+cooling-heat))),
-      noise:Math.round(Math.max(10,Math.min(100,82-heat*.7+(hasResearch(research,"acoustics")?8:0))),
+      noise:Math.round(Math.max(10,Math.min(100,82-heat*.7+(hasResearch(research,"acoustics")?8:0)))),
       battery:Math.min(100,(family==="handheld"?65:family==="gamepad"?75:45)+(hasResearch(research,"battery")?10:0)),
       stability:70,library:20,
       value:Math.round(Math.max(0,Math.min(100,100-(Number(price)||0)/12+(hasResearch(research,"market")?6:0))))
