@@ -6,7 +6,7 @@ export function unitManufacturingCost(product,state={}) {
   const componentCost=Math.max(0,Number(product.manufacturingCost)||0);
   const base=Math.max(18,round(componentCost*1.55+24));
   const partner=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="manufacturing");
-  return Math.max(18,round(base*(partner?.88:1)));
+  return Math.max(18,round(base*(partner ? 0.88 : 1)));
 }
 
 export function launchProduct(state,productId) {
