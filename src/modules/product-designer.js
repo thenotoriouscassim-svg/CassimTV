@@ -1,3 +1,4 @@
+import { hasResearch } from "../data/research-catalog.js";
 import families from "../data/product-families.json";
 import parts from "../data/components.json";
 
@@ -43,7 +44,7 @@ export function summarizeDesign(family,selectedParts=[],year=1985) {
   };
 }
 
-export function createProduct({id=Date.now(),name,family,year=1985,price=399,style,color,selectedParts=[]}) {
+export function createProduct({id=Date.now(),name,family,year=1985,price=399,style,color,selectedParts=[],research=[]}) {
   const wizard=getProductWizard(family);
   if(!String(name||"").trim())throw new Error("Product name is required.");
   if(!wizard.styles.includes(style))throw new Error("Choose a valid case or form style.");
@@ -57,11 +58,15 @@ export function createProduct({id=Date.now(),name,family,year=1985,price=399,sty
     return part;
   });
   if(!chosen.length)throw new Error("Select at least one component before building the prototype.");
-  const cost=chosen.reduce((sum,p)=>sum+p.cost,0);
-  const performance=chosen.length?chosen.reduce((sum,p)=>sum+p.performance,0)/chosen.length:35;
-  const reliability=chosen.length?chosen.reduce((sum,p)=>sum+p.reliability,0)/chosen.length:65;
+  const rawCost=chosen.reduce((sum,p)=>sum+p.cost,0);
+  const cost=Math.round(rawCost*(hasResearch(research,"manufacturing")?0.9:1));
+  let performance=chosen.length?chosen.reduce((sum,p)=>sum+p.performance,0)/chosen.length:35;
+  if(hasResearch(research,"cpu")&&chosen.some(p=>p.category==="CPU"))performance+=6;
+  if(hasResearch(research,"gpu")&&chosen.some(p=>p.category==="GPU"))performance+=6;
+  let reliability=chosen.length?chosen.reduce((sum,p)=>sum+p.reliability,0)/chosen.length:65;
+  if(hasResearch(research,"memory")&&chosen.some(p=>["RAM","Memory & storage"].includes(p.category)))reliability+=5;
   const heat=chosen.reduce((sum,p)=>sum+Math.max(0,p.heat),0);
-  const cooling=chosen.reduce((sum,p)=>sum+Math.max(0,-p.heat),0);
+  const cooling=chosen.reduce((sum,p)=>sum+Math.max(0,-p.heat),0)+(hasResearch(research,"cooling")?8:0);
   return {
     id:String(id),name:String(name).trim(),family,year,price:Number(price)||0,style,color,
     stage:"Concept",revision:1,parts:chosen.map(({id,name,category})=>({id,name,category})),
@@ -69,10 +74,10 @@ export function createProduct({id=Date.now(),name,family,year=1985,price=399,sty
       performance:Math.round(Math.min(100,performance)),
       reliability:Math.round(reliability),
       thermals:Math.round(Math.max(0,Math.min(100,78+cooling-heat))),
-      noise:Math.round(Math.max(10,Math.min(100,82-heat*.7))),
-      battery:family==="handheld"?65:family==="gamepad"?75:45,
+      noise:Math.round(Math.max(10,Math.min(100,82-heat*.7+(hasResearch(research,"acoustics")?8:0))),
+      battery:Math.min(100,(family==="handheld"?65:family==="gamepad"?75:45)+(hasResearch(research,"battery")?10:0)),
       stability:70,library:20,
-      value:Math.round(Math.max(0,Math.min(100,100-(Number(price)||0)/12)))
+      value:Math.round(Math.max(0,Math.min(100,100-(Number(price)||0)/12+(hasResearch(research,"market")?6:0))))
     }
   };
 }
