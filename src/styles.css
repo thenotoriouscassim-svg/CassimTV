@@ -36,3 +36,12 @@
 .parts-list .part-row input{accent-color:#e7c47a;width:15px;height:15px;flex:0 0 auto}
 .parts-list .part-row:has(input:checked){background:#29455b}
 .parts-list .part-row:has(input:checked) b{color:#f1d18b}
+
+
+.review-product{padding:12px 0;border-bottom:1px solid #405a6f}
+.review-product-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.review-product-head b{font-size:12px;color:#e8ca8c}
+.review-product-head span,.review-score{font-size:9px;color:#9ec6dc}
+.review-score{border:1px solid #54758b;padding:7px 9px}
+.review-product .choice-list{align-items:center}
+.review-product .critic{padding-left:10px;border-left:2px solid #587b91}
