@@ -28,16 +28,21 @@ export function partsForSubsystem(family,subsystem,year) {
   return availableParts(family,year).filter(part=>categories.includes(part.category));
 }
 
-export function summarizeDesign(family,selectedParts=[],year=1985) {
+export function summarizeDesign(family,selectedParts=[],year=1985,research=[]) {
   const catalog=availableParts(family,year);
   const selected=[...new Set(selectedParts)].map(id=>catalog.find(part=>part.id===id)).filter(Boolean);
   const sum=key=>selected.reduce((total,part)=>total+(Number(part[key])||0),0);
   const average=key=>selected.length?sum(key)/selected.length:0;
+  let performance=average("performance");
+  if(hasResearch(research,"cpu")&&selected.some(p=>p.category==="CPU"))performance+=6;
+  if(hasResearch(research,"gpu")&&selected.some(p=>p.category==="GPU"))performance+=6;
+  let reliability=average("reliability");
+  if(hasResearch(research,"memory")&&selected.some(p=>["RAM","Memory & storage"].includes(p.category)))reliability+=5;
   return {
     selected:selected.length,
-    componentCost:sum("cost"),
-    performance:Math.round(average("performance")),
-    reliability:Math.round(average("reliability")),
+    componentCost:Math.round(sum("cost")*(hasResearch(research,"manufacturing")?0.9:1)),
+    performance:Math.round(Math.min(100,performance)),
+    reliability:Math.round(Math.min(100,reliability)),
     powerDraw:sum("power"),
     heat:sum("heat"),
     selectedParts:selected
@@ -72,7 +77,7 @@ export function createProduct({id=Date.now(),name,family,year=1985,price=399,sty
     stage:"Concept",revision:1,parts:chosen.map(({id,name,category})=>({id,name,category})),
     manufacturingCost:Math.round(cost),componentCount:chosen.length,componentIds:chosen.map(p=>p.id),spec:{
       performance:Math.round(Math.min(100,performance)),
-      reliability:Math.round(reliability),
+      reliability:Math.round(Math.min(100,reliability)),
       thermals:Math.round(Math.max(0,Math.min(100,78+cooling-heat))),
       noise:Math.round(Math.max(10,Math.min(100,82-heat*.7+(hasResearch(research,"acoustics")?8:0)))),
       battery:Math.min(100,(family==="handheld"?65:family==="gamepad"?75:45)+(hasResearch(research,"battery")?10:0)),
