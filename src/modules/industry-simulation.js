@@ -12,7 +12,7 @@ export function unitManufacturingCost(product,state={}) {
 export function launchProduct(state,productId) {
   const product=state.products.find(p=>String(p.id)===String(productId));
   if(!product)throw new Error("Product not found.");
-  if(product.stage==="Live")throw new Error("This product is already on sale.");
+  if(product.stage!=="Concept")throw new Error("This product is already in the launch pipeline.");
   const marketing=45000;
   const unitCost=unitManufacturingCost(product,state);
   const openingStock=300;
