@@ -79,7 +79,30 @@ function contracts(){
  const agreements=active.map(x=>'<div class="list-row"><b>'+esc(typeof x==="string"?x:x.name)+'</b><span class="tag-green">ACTIVE</span></div>').join("");
  return '<div class="two-col"><div>'+panel("AVAILABLE INDUSTRY AGREEMENTS",cards)+'</div><div>'+panel("ACTIVE AGREEMENTS",agreements||"<p>No active contracts. Sign an agreement to unlock a permanent company advantage.</p>")+'</div></div>';
 }
-function store(){return `<div class="two-col"><div>${panel("MY STORE",`<div class="big-number">${state.products.filter(p=>p.stage==="Live").length}<small> LIVE PRODUCTS</small></div><p>Manage the digital storefront, pricing and catalogue.</p>${btn("STORE SETTINGS","store-settings","dark")}`) }${panel("STORE SUBSCRIPTIONS",`<p>Subscription services can create recurring customer revenue.</p>${btn("CREATE SUBSCRIPTION","subscription","green")}`)}</div><div>${panel("STORE PERFORMANCE",`<div class="stat-line"><span>Lifetime product revenue</span><b>${money(state.products.reduce((a,p)=>a+(p.lifetimeRevenue||0),0))}</b></div><div class="stat-line"><span>Units sold</span><b>${state.products.reduce((a,p)=>a+(p.unitsSold||0),0).toLocaleString()}</b></div><div class="stat-line"><span>Game projects published</span><b>${state.gameProjects.filter(p=>p.status==="Published").length}</b></div>`)}</div></div>`;}
+function store(){
+ const tabs=[["overview","STORE OVERVIEW"],["games","GAMES CATALOGUE"],["stats","STORE STATISTICS"],["subscription","SUBSCRIPTION"],["engine","STORE ENGINE"]];
+ const active=subpage.startsWith("store:")?subpage.slice(6):"overview";
+ const nav=tabs.map(([id,label])=>'<button class="portfolio-tab '+(active===id?"active":"")+'" data-action="store-tab:'+id+'">'+label+'</button>').join("");
+ let body="";
+ if(active==="games"){
+  const games=state.gameProjects.filter(p=>p.status==="Published");
+  const rows=games.map(p=>'<div class="list-row"><div><b>'+esc(p.name)+'</b><small>'+esc(p.genre)+' · '+esc(p.scale)+'</small></div><span>'+Number(p.unitsSold||0).toLocaleString()+' SOLD</span><b>'+money(p.price||0)+'</b></div>').join("");
+  body=panel("PUBLISHED GAMES",rows||"<p>No games have been published to the store yet. Complete a game project and publish it to add it to this catalogue.</p>");
+ }else if(active==="stats"){
+  const games=state.gameProjects.filter(p=>p.status==="Published");
+  body='<div class="stat-grid"><div class="stat-card"><small>HARDWARE REVENUE</small><b>'+money(state.products.reduce((n,p)=>n+(p.lifetimeRevenue||0),0))+'</b></div><div class="stat-card"><small>HARDWARE UNITS SOLD</small><b>'+state.products.reduce((n,p)=>n+(p.unitsSold||0),0).toLocaleString()+'</b></div><div class="stat-card"><small>PUBLISHED GAMES</small><b>'+games.length+'</b></div><div class="stat-card"><small>GAME SALES</small><b>'+games.reduce((n,p)=>n+(p.unitsSold||0),0).toLocaleString()+'</b></div></div>'+panel("MONTHLY STORE REPORT",state.lastMonth?'<div class="stat-line"><span>Monthly revenue</span><b>'+money(state.lastMonth.revenue)+'</b></div><div class="stat-line"><span>Units sold</span><b>'+Number(state.lastMonth.totalSold||0).toLocaleString()+'</b></div>':"<p>Your first monthly store report will appear after advancing the calendar.</p>");
+ }else if(active==="subscription"){
+  body=subscriptionPage();
+ }else if(active==="engine"){
+  body=panel("STORE ENGINE",'<p>The store engine controls your digital storefront and customer subscriptions.</p><div class="stat-line"><span>Store status</span><b>'+(state.storeOpen?"OPEN":"CLOSED")+'</b></div>'+btn(state.storeOpen?"CLOSE STORE":"OPEN STORE","toggle-store","green")+btn("MANAGE SUBSCRIPTION","subscription","dark"));
+ }else{
+  body=storeOverview();
+ }
+ return '<div class="portfolio-tabs">'+nav+'</div><div class="portfolio-workspace">'+body+'</div>';
+}
+function storeOverview(){
+ return '<div class="two-col"><div>'+panel("MY STORE",'<div class="big-number">'+state.products.filter(p=>p.stage==="Live").length+'<small> LIVE PRODUCTS</small></div><p>Manage the digital storefront, pricing and catalogue.</p>'+btn("STORE SETTINGS","store-settings","dark"))+panel("STORE SUBSCRIPTIONS",'<p>Subscription services can create recurring customer revenue.</p>'+btn("CREATE SUBSCRIPTION","store-tab:subscription","green"))+'</div><div>'+panel("STORE PERFORMANCE",'<div class="stat-line"><span>Lifetime product revenue</span><b>'+money(state.products.reduce((a,p)=>a+(p.lifetimeRevenue||0),0))+'</b></div><div class="stat-line"><span>Units sold</span><b>'+state.products.reduce((a,p)=>a+(p.unitsSold||0),0).toLocaleString()+'</b></div><div class="stat-line"><span>Game projects published</span><b>'+state.gameProjects.filter(p=>p.status==="Published").length+'</b></div>')+'</div></div>';
+}
 function marketing(){return `<div class="two-col"><div>${panel("MARKETING CAMPAIGN",`<p>Choose to promote your company and increase awareness among potential customers.</p><div class="big-number">35,000 <small>CAMPAIGN COST</small></div><div class="stat-line"><span>Next-period demand multiplier</span><b>${Math.round((Number(state.marketingBoost)||1)*100)}%</b></div>${btn("START CAMPAIGN","campaign","green")}`)}</div><div>${panel("MARKET REGIONS",["North America","Europe","Asia","South America","Africa"].map((x,i)=>`<div class="region-line"><span>${x}</span><b>${["HIGH","GROWING","EMERGING","DEVELOPING","EMERGING"][i]}</b><div class="progress"><i style="width:${[88,72,64,42,35][i]}%"></i></div></div>`).join(""))}</div></div>`;}
 function research(){
  const rows=researchCatalog.map(r=>{const complete=hasResearch(state.research,r.id);return '<div class="research-line"><div><b>'+r.name+'</b><small>'+r.description+'</small></div><span>'+r.benefit+'</span>'+(complete?'<span class="tag-green">COMPLETED</span>':'<button class="mini-btn" data-action="research:'+r.id+'">FUND · '+money(r.cost)+'</button>')+'</div>'}).join("");
@@ -128,6 +151,7 @@ function action(type){
  if(type==="hire"){const capacity=balance.officeLevels[state.office-1].capacity;if(state.employees.length>=capacity)return toast("Your office is at full staff capacity. Upgrade the headquarters first.");if(state.cash<18000)return toast("Insufficient funds.");state.cash-=18000;const names=["Noah Patel","Zara Mokoena","Leo Fischer","Maya Okafor","Aiden Brooks"];const roles=["Designer","Programmer","Engineer","Marketer"];state.employees.push({id:Date.now(),name:names[state.employees.length%names.length],role:roles[state.employees.length%4],skill:50+Math.floor(Math.random()*20)});persist();render();toast("New employee hired.");return}
  if(type==="upgrade"){const n=balance.officeLevels[state.office];if(!n)return toast("Your company already has the highest office level.");if(state.cash<n.cost)return toast("Insufficient funds.");state.cash-=n.cost;state.office++;persist();render();toast("Office upgraded.");return}
  if(type.startsWith("portfolio-tab:")){subpage=type.split(":")[1];render();return}
+ if(type.startsWith("store-tab:")){subpage="store:"+type.split(":")[1];render();return}
  if(type.startsWith("new-")){const family=type.slice(4),w=getProductWizard(family);draft={family,step:0,name:"",style:w.styles[0],color:w.colors[0],price:family==="homeConsole"?399:99,parts:[]};render();return}
  if(type==="new-game"){gameDraft={step:0,name:"",price:29,config:{}};render();return}
  if(type==="game-cancel"){gameDraft=null;render();return}
