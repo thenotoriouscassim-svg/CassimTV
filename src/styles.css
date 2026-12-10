@@ -52,3 +52,9 @@
 .research-line>div b,.research-line>div small{display:block}
 .research-line>div small{font-size:9px;color:#8fa8ba;margin-top:5px;line-height:1.4}
 .research-line>span{flex:0 0 auto}
+
+
+.jarvis-advisor{position:relative;margin:12px 0 4px;padding:14px 16px;background:linear-gradient(120deg,#10283a,#182f40);border:1px solid #69a8d0;box-shadow:0 0 22px #56a6d022}
+.jarvis-advisor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#9ed6ff;font-size:11px;letter-spacing:1.2px}
+.jarvis-advisor p{font-size:12px;line-height:1.55;color:#e2edf4;margin:12px 0}
+.jarvis-advisor>small{font-size:8px;letter-spacing:1px;color:#809db0}
