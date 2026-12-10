@@ -8,8 +8,10 @@ export function createGameProject(state,{name,genre,scale="Indie",configuration=
   const title=String(name||"").trim();
   if(!title)throw new Error("A game title is required.");
   if(!SCALE[scale])throw new Error("Choose a valid game scale.");
+  const engine=configuration["GAME ENGINE"]||"Standard Engine";
+  if(engine==="In-house Engine"&&!(state.engines||[]).length)throw new Error("Develop an in-house engine before selecting it.");
   if((state.gameProjects||[]).some(p=>p.name.toLowerCase()===title.toLowerCase()))throw new Error("A project with that title already exists.");
-  const project={id:String(Date.now()),name:title,genre,scale,configuration,status:"In development",progress:0,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.length)))};
+  const project={id:String(Date.now()),name:title,genre,scale,configuration,status:"In development",progress:0,engine,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.length)))};
   state.gameProjects=state.gameProjects||[];
   state.gameProjects.push(project);
   state.news.push("Development started on "+title+".");
@@ -27,11 +29,11 @@ export function advanceGameProjects(state) {
     if(project.status!=="In development")continue;
     const teamSize=Math.max(1,state.employees.length);
     const skill=state.employees.length?state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/teamSize:30;
-    const monthlyWork=Math.max(7,round(skill*.12+teamSize*2));
+    const monthlyWork=Math.max(7,round(skill*.12+teamSize*2+(project.engine==="In-house Engine"?3:0)));
     project.progress=Math.min(100,(Number(project.progress)||0)+Math.ceil(monthlyWork/project.workRequired*100));
     if(project.progress>=100) {
       project.status="Ready to publish";
-      project.quality=Math.min(100,round(skill*.72+project.progress*.18+(project.scale==="AAA"?8:project.scale==="AA"?4:0)));
+      project.quality=Math.min(100,round(skill*.72+project.progress*.18+(project.scale==="AAA"?8:project.scale==="AA"?4:0)+(project.engine==="In-house Engine"?5:0)));
       state.news.push(project.name+" has completed development and is ready to publish.");
     }
   }
