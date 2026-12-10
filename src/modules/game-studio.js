@@ -44,7 +44,8 @@ export function publishGame(state,projectId) {
   if(state.cash<terms.marketing)throw new Error("Insufficient capital for the game's launch campaign.");
   state.cash-=terms.marketing;
   const quality=Math.max(20,Number(project.quality)||50);
-  const units=round(terms.baseUnits*(quality/65)*(1+state.fans/25000));
+  const publisher=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="publishing");
+  const units=round(terms.baseUnits*(quality/65)*(1+state.fans/25000)*(publisher?1.1:1));
   const retailPrice=Math.max(1,Number(project.configuration?.price)||terms.price);
   const revenue=units*retailPrice;
   project.status="Published";
