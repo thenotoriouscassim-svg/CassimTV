@@ -93,3 +93,12 @@
 .press-stage p{max-width:650px;margin:10px auto;color:#b7c9d5;font-size:11px;line-height:1.6}
 .press-product{margin:24px auto;padding:24px;max-width:420px;background:linear-gradient(135deg,#304e63,#132635);border:1px solid #7894a8;box-shadow:0 16px 35px #0008;color:#fff;font-size:21px;font-weight:800;letter-spacing:1.5px}
 .press-stage .stat-grid{max-width:640px;margin:20px auto}
+
+
+.employee-row .mini-btn{flex:0 0 auto}
+.employee-row .skillbar{min-width:70px}
+.contract-card{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.contract-card>div{flex:1 1 220px}
+.contract-card>strong{color:#d9bd83;font-size:10px}
+.contract-card .game-btn{margin-left:auto}
+@media(max-width:720px){.contract-card .game-btn{width:100%;margin-left:0}}
