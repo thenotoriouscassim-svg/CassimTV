@@ -63,12 +63,13 @@ ${card("Your people",state.employees.map(e=>`<div class="employee"><div class="e
 ${card("Next office expansion",next?`<p class="muted">Upgrade to ${next.name} and expand capacity to ${next.capacity} employees.</p><button class="primary-btn full" data-action="upgrade">Upgrade · ${money(next.cost)} →</button>`:"<p>Your company has reached the highest office tier.</p>")}`}
 function design(){
  if(designDraft)return designWizard();
- return `<div class="page-heading"><span class="eyebrow">PRODUCT ENGINEERING</span><h2>Design laboratory</h2><p>Build your hardware from the shell up.</p></div><div class="product-grid">
-<button class="product-tile" data-action="new-console"><div class="hardware console-art"><i></i></div><b>Home console</b><small>Living-room power</small><span>DESIGN HARDWARE ↗</span></button>
-<button class="product-tile" data-action="new-gamepad"><div class="hardware pad-art"><i></i></div><b>Gamepad</b><small>Precision in your hands</small><span>DESIGN HARDWARE ↗</span></button>
-<button class="product-tile" data-action="new-handheld"><div class="hardware handheld-art"><i></i></div><b>Handheld</b><small>Play beyond the room</small><span>DESIGN HARDWARE ↗</span></button>
-<button class="product-tile" data-action="new-vr"><div class="hardware vr-art"><i></i></div><b>VR headset</b><small>Step into new worlds</small><span>DESIGN HARDWARE ↗</span></button></div>
-${card("Your portfolio",state.products.length?state.products.map(p=>'<div class="portfolio-row"><b>'+escapeHtml(p.name)+'</b><span>'+escapeHtml(p.family)+' · '+escapeHtml(p.stage)+'</span><small>'+(p.inventory||0).toLocaleString()+' in stock · '+(p.unitsSold||0).toLocaleString()+' sold</small><button class="secondary-btn" data-action="'+(p.stage==="Live"?"manufacture:":"launch:")+p.id+'">'+(p.stage==="Live"?"Produce 500":"Launch product")+'</button></div>').join(""):"<p class='muted'>Your product portfolio is empty. Start designing your first device.</p>")}</b><span>${p.family} · ${p.stage}</span></p>`).join(""):"<p class='muted'>Your product portfolio is empty. Start designing your first device.</p>")}`;
+ const tiles='<div class="product-grid">'+
+ '<button class="product-tile" data-action="new-console"><div class="hardware console-art"><i></i></div><b>Home console</b><small>Living-room power</small><span>DESIGN HARDWARE ↗</span></button>'+
+ '<button class="product-tile" data-action="new-gamepad"><div class="hardware pad-art"><i></i></div><b>Gamepad</b><small>Precision in your hands</small><span>DESIGN HARDWARE ↗</span></button>'+
+ '<button class="product-tile" data-action="new-handheld"><div class="hardware handheld-art"><i></i></div><b>Handheld</b><small>Play beyond the room</small><span>DESIGN HARDWARE ↗</span></button>'+
+ '<button class="product-tile" data-action="new-vr"><div class="hardware vr-art"><i></i></div><b>VR headset</b><small>Step into new worlds</small><span>DESIGN HARDWARE ↗</span></button></div>';
+ const portfolio=state.products.length?state.products.map(p=>'<div class="portfolio-row"><b>'+escapeHtml(p.name)+'</b><span>'+escapeHtml(p.family)+' · '+escapeHtml(p.stage)+'</span><small>'+(p.inventory||0).toLocaleString()+' in stock · '+(p.unitsSold||0).toLocaleString()+' sold · '+money(p.lifetimeRevenue||0)+' revenue</small><button class="secondary-btn" data-action="'+(p.stage==="Live"?"manufacture:":"launch:")+p.id+'">'+(p.stage==="Live"?"Produce 500":"Launch product")+'</button></div>').join(""):"<p class='muted'>Your product portfolio is empty. Start designing your first device.</p>";
+ return '<div class="page-heading"><span class="eyebrow">PRODUCT ENGINEERING</span><h2>Design laboratory</h2><p>Build your hardware from the shell up.</p></div>'+tiles+card("Your portfolio",portfolio);
 }
 function designWizard(){
  const w=getProductWizard(designDraft.family),p=wizardProgress(designDraft.family,designDraft.step),s=designDraft.step;let body="";
