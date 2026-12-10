@@ -153,6 +153,72 @@
       "heat": 2,
       "performance": 52,
       "reliability": 89
+    },
+    {
+      "id": "sound-pcm",
+      "name": "16-bit PCM sound processor",
+      "category": "Sound",
+      "era": 1985,
+      "cost": 9,
+      "power": 2,
+      "heat": 1,
+      "performance": 18,
+      "reliability": 86
+    },
+    {
+      "id": "sound-dsp",
+      "name": "Dedicated digital audio processor",
+      "category": "Sound",
+      "era": 1998,
+      "cost": 28,
+      "power": 4,
+      "heat": 2,
+      "performance": 55,
+      "reliability": 91
+    },
+    {
+      "id": "drive-dvd",
+      "name": "DVD-ROM drive assembly",
+      "category": "Drive support",
+      "era": 1998,
+      "cost": 42,
+      "power": 8,
+      "heat": 7,
+      "performance": 38,
+      "reliability": 84
+    },
+    {
+      "id": "drive-bluray",
+      "name": "Blu-ray optical drive",
+      "category": "Drive support",
+      "era": 2006,
+      "cost": 75,
+      "power": 10,
+      "heat": 8,
+      "performance": 76,
+      "reliability": 89
+    },
+    {
+      "id": "function-online",
+      "name": "Online service interface",
+      "category": "Additional functions",
+      "era": 2001,
+      "cost": 35,
+      "power": 4,
+      "heat": 2,
+      "performance": 50,
+      "reliability": 85
+    },
+    {
+      "id": "function-media",
+      "name": "Multimedia playback suite",
+      "category": "Additional functions",
+      "era": 2005,
+      "cost": 24,
+      "power": 2,
+      "heat": 1,
+      "performance": 45,
+      "reliability": 90
     }
   ],
   "gamepad": [
@@ -254,6 +320,50 @@
       "heat": 1,
       "performance": 60,
       "reliability": 88
+    },
+    {
+      "id": "pad-audio-basic",
+      "name": "Controller audio codec",
+      "category": "Audio",
+      "era": 2005,
+      "cost": 5,
+      "power": 1,
+      "heat": 0,
+      "performance": 35,
+      "reliability": 88
+    },
+    {
+      "id": "pad-audio-hd",
+      "name": "HD headset audio controller",
+      "category": "Audio",
+      "era": 2015,
+      "cost": 14,
+      "power": 2,
+      "heat": 1,
+      "performance": 76,
+      "reliability": 92
+    },
+    {
+      "id": "pad-function-macro",
+      "name": "Programmable macro system",
+      "category": "Additional functions",
+      "era": 2008,
+      "cost": 9,
+      "power": 1,
+      "heat": 0,
+      "performance": 55,
+      "reliability": 87
+    },
+    {
+      "id": "pad-function-touch",
+      "name": "Capacitive touch surface",
+      "category": "Additional functions",
+      "era": 2013,
+      "cost": 13,
+      "power": 2,
+      "heat": 1,
+      "performance": 73,
+      "reliability": 90
     }
   ],
   "handheld": [
@@ -333,6 +443,94 @@
       "heat": 1,
       "performance": 52,
       "reliability": 87
+    },
+    {
+      "id": "hand-gpu-basic",
+      "name": "Integrated handheld graphics core",
+      "category": "GPU",
+      "era": 1990,
+      "cost": 16,
+      "power": 4,
+      "heat": 3,
+      "performance": 24,
+      "reliability": 85
+    },
+    {
+      "id": "hand-gpu-modern",
+      "name": "Low-power unified graphics",
+      "category": "GPU",
+      "era": 2018,
+      "cost": 95,
+      "power": 12,
+      "heat": 8,
+      "performance": 86,
+      "reliability": 91
+    },
+    {
+      "id": "hand-camera-front",
+      "name": "Front-facing camera module",
+      "category": "Camera",
+      "era": 2005,
+      "cost": 12,
+      "power": 2,
+      "heat": 1,
+      "performance": 38,
+      "reliability": 84
+    },
+    {
+      "id": "hand-camera-hd",
+      "name": "HD dual-camera module",
+      "category": "Camera",
+      "era": 2018,
+      "cost": 38,
+      "power": 5,
+      "heat": 2,
+      "performance": 82,
+      "reliability": 89
+    },
+    {
+      "id": "hand-cooling-passive",
+      "name": "Graphite passive cooling layer",
+      "category": "Cooling",
+      "era": 2008,
+      "cost": 7,
+      "power": 0,
+      "heat": -7,
+      "performance": 12,
+      "reliability": 92
+    },
+    {
+      "id": "hand-cooling-active",
+      "name": "Compact active cooling module",
+      "category": "Cooling",
+      "era": 2016,
+      "cost": 22,
+      "power": 3,
+      "heat": -18,
+      "performance": 30,
+      "reliability": 88
+    },
+    {
+      "id": "hand-storage-microsd",
+      "name": "MicroSD expansion slot",
+      "category": "Storage expansion",
+      "era": 2001,
+      "cost": 8,
+      "power": 1,
+      "heat": 0,
+      "performance": 30,
+      "reliability": 86
+    },
+    {
+      "id": "hand-storage-uhs",
+      "name": "High-speed removable storage",
+      "category": "Storage expansion",
+      "era": 2015,
+      "cost": 24,
+      "power": 2,
+      "heat": 1,
+      "performance": 75,
+      "reliability": 91
     }
   ],
   "vr": [
@@ -422,6 +620,94 @@
       "power": 5,
       "heat": 3,
       "performance": 80,
+      "reliability": 90
+    },
+    {
+      "id": "vr-battery-standard",
+      "name": "Headset lithium battery pack",
+      "category": "Battery & power",
+      "era": 2014,
+      "cost": 22,
+      "power": 0,
+      "heat": 2,
+      "performance": 45,
+      "reliability": 86
+    },
+    {
+      "id": "vr-battery-high",
+      "name": "High-density balanced battery",
+      "category": "Battery & power",
+      "era": 2021,
+      "cost": 58,
+      "power": 0,
+      "heat": 3,
+      "performance": 83,
+      "reliability": 92
+    },
+    {
+      "id": "vr-camera-inside",
+      "name": "Inside-out tracking camera array",
+      "category": "Camera",
+      "era": 2016,
+      "cost": 36,
+      "power": 4,
+      "heat": 2,
+      "performance": 72,
+      "reliability": 88
+    },
+    {
+      "id": "vr-camera-depth",
+      "name": "Depth and passthrough camera array",
+      "category": "Camera",
+      "era": 2020,
+      "cost": 62,
+      "power": 7,
+      "heat": 4,
+      "performance": 90,
+      "reliability": 91
+    },
+    {
+      "id": "vr-audio-spatial",
+      "name": "Spatial audio processor",
+      "category": "Spatial audio",
+      "era": 2017,
+      "cost": 18,
+      "power": 2,
+      "heat": 1,
+      "performance": 75,
+      "reliability": 90
+    },
+    {
+      "id": "vr-audio-3d",
+      "name": "3D positional audio system",
+      "category": "Spatial audio",
+      "era": 2022,
+      "cost": 32,
+      "power": 3,
+      "heat": 1,
+      "performance": 91,
+      "reliability": 94
+    },
+    {
+      "id": "vr-input-gaze",
+      "name": "Gaze and eye-tracking input",
+      "category": "Input controls",
+      "era": 2018,
+      "cost": 28,
+      "power": 3,
+      "heat": 2,
+      "performance": 80,
+      "reliability": 87
+    },
+    {
+      "id": "vr-input-hand",
+      "name": "Hand tracking interface",
+      "category": "Input controls",
+      "era": 2020,
+      "cost": 42,
+      "power": 5,
+      "heat": 3,
+      "performance": 88,
       "reliability": 90
     }
   ]
