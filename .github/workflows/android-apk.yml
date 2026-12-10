@@ -2,6 +2,9 @@ name: Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [secomd]
+    paths: [.build-apk-now]
 
 permissions:
   contents: write
