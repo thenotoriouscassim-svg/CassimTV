@@ -12,7 +12,7 @@ export function createGameProject(state,{name,genre,scale="Indie",configuration=
   if(engine==="In-house Engine"&&!(state.engines||[]).length)throw new Error("Develop an in-house engine before selecting it.");
   if((state.gameProjects||[]).some(p=>p.name.toLowerCase()===title.toLowerCase()))throw new Error("A project with that title already exists.");
   const licensedIp=(state.gameLicenses||[]).find(x=>x.title.toLowerCase()===title.toLowerCase());
-  const project={id:String(Date.now()),name:title,genre,scale,configuration,status:"In development",progress:0,engine,platform:configuration["PLATFORM"]||"Home Console",ageRating:configuration["AGE RATING"]||"Everyone",gameClass:configuration["GAME CLASS"]||"Standard",music:configuration["MUSIC & SOUND"]||"Chiptune",licensedIp:licensedIp?{title:licensedIp.title,developer:licensedIp.developer,rating:licensedIp.rating,royalty:licensedIp.royalty}:null,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.length)))};
+  const project={id:String(Date.now()),name:title,genre,scale,configuration,status:"In development",progress:0,engine,platform:configuration["PLATFORM"]||"Home Console",ageRating:configuration["AGE RATING"]||"Everyone",gameClass:configuration["GAME CLASS"]||"Standard",music:configuration["MUSIC & SOUND"]||"Chiptune",licensedIp:licensedIp?{title:licensedIp.title,developer:licensedIp.developer,rating:licensedIp.rating,royalty:licensedIp.royalty}:null,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.filter(e=>/programmer|designer|engineer/i.test(e.role)).reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.filter(e=>/programmer|designer|engineer/i.test(e.role)).length)))};
   state.gameProjects=state.gameProjects||[];
   state.gameProjects.push(project);
   state.news.push("Development started on "+title+".");
@@ -28,8 +28,10 @@ export function advanceGameProjects(state) {
   state.cash-=monthlyCost;
   for(const project of state.gameProjects||[]) {
     if(project.status!=="In development")continue;
-    const teamSize=Math.max(1,state.employees.length);
-    const skill=state.employees.length?state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/teamSize:30;
+    const specialists=state.employees.filter(e=>/programmer|designer|engineer/i.test(e.role));
+    const team=specialists.length?specialists:state.employees;
+    const teamSize=Math.max(1,team.length);
+    const skill=team.length?team.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/teamSize:30;
     const monthlyWork=Math.max(7,round(skill*.12+teamSize*2+(project.engine==="In-house Engine"?3:0)));
     project.progress=Math.min(100,(Number(project.progress)||0)+Math.ceil(monthlyWork/project.workRequired*100));
     if(project.progress>=100) {
