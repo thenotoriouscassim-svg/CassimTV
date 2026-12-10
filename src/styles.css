@@ -45,3 +45,10 @@
 .review-score{border:1px solid #54758b;padding:7px 9px}
 .review-product .choice-list{align-items:center}
 .review-product .critic{padding-left:10px;border-left:2px solid #587b91}
+
+
+.research-line{align-items:center;flex-wrap:wrap}
+.research-line>div{flex:1 1 220px}
+.research-line>div b,.research-line>div small{display:block}
+.research-line>div small{font-size:9px;color:#8fa8ba;margin-top:5px;line-height:1.4}
+.research-line>span{flex:0 0 auto}
