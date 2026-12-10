@@ -12,6 +12,16 @@ export function availableParts(family,year) {
   return (parts[key]||[]).filter(part=>part.era<=year).map(part=>({...part,available:true}));
 }
 
+export function partsForSubsystem(family,subsystem,year) {
+  const aliases = {
+    "gamepad|Sensors & haptics": ["Sensors & haptics","Haptics"],
+    "vr|Display & lenses": ["Display & lenses","Optics"],
+    "vr|Tracking": ["Tracking","Sensors"]
+  };
+  const categories=aliases[`${family}|${subsystem}`]||[subsystem];
+  return availableParts(family,year).filter(part=>categories.includes(part.category));
+}
+
 export function createProduct({id=Date.now(),name,family,year=1985,price=399,style,color,selectedParts=[]}) {
   const wizard=getProductWizard(family);
   if(!String(name||"").trim())throw new Error("Product name is required.");
