@@ -45,14 +45,16 @@ export function publishGame(state,projectId) {
   state.cash-=terms.marketing;
   const quality=Math.max(20,Number(project.quality)||50);
   const units=round(terms.baseUnits*(quality/65)*(1+state.fans/25000));
-  const revenue=units*terms.price;
+  const retailPrice=Math.max(1,Number(project.configuration?.price)||terms.price);
+  const revenue=units*retailPrice;
   project.status="Published";
   project.publishedAt={year:state.year,month:state.month};
   project.unitsSold=units;
+  project.retailPrice=retailPrice;
   project.lifetimeRevenue=revenue;
   project.launchRevenue=revenue;
   state.cash+=revenue;
   state.fans+=Math.max(50,round(units*.08));
   state.news.push(project.name+" launched. "+units.toLocaleString()+" copies sold in its opening month.");
-  return {marketing:terms.marketing,units,revenue,price:terms.price};
+  return {marketing:terms.marketing,units,revenue,price:retailPrice};
 }
