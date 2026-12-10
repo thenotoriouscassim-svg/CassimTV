@@ -61,7 +61,7 @@ function statistics(){return `<div class="stat-grid"><div class="stat-card"><sma
 function action(type){
  if(type==="save"){persist();toast("Game saved.");return}
  if(type==="continue-game"){page="office";render();return}
- if(type==="start-company"){state.company=document.querySelector("#companyName").value.trim()||"New Console Company";state.country=document.querySelector("#companyCountry").value;state.player=document.querySelector("#playerName").value.trim()||"Founder";state.role=document.querySelector("#playerRole").value;state.started=true;persist();page="office";render();toast("Company established. Welcome to the industry.");return}
+ if(type==="start-company"){state={...fresh(),company:document.querySelector("#companyName").value.trim()||"New Console Company",country:document.querySelector("#companyCountry").value,player:document.querySelector("#playerName").value.trim()||"Founder",role:document.querySelector("#playerRole").value,started:true};persist();page="office";render();toast("Company established. Welcome to the industry.");return}
  if(type==="advance"){try{closeMonth(state,balance);persist();render();toast("Month advanced · "+money(state.lastMonth.net)+" net result")}catch(e){toast(e.message)}return}
  if(type.startsWith("go:")){page=type.split(":")[1];subpage="";render();return}
  if(type==="settings"){toast("Settings panel is being added to the game menu.");return}
