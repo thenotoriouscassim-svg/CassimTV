@@ -21,6 +21,7 @@ export function launchProduct(state,productId) {
   if(state.cash<total)throw new Error("Not enough capital for launch marketing and the first 300 units.");
   state.cash-=total;
   product.stage="Live";
+  state.storeOpen=true;
   product.unitCost=unitCost;
   product.inventory=(Number(product.inventory)||0)+openingStock;
   product.unitsSold=Number(product.unitsSold)||0;
@@ -53,7 +54,7 @@ export function closeMonth(state,balance) {
   state.cash-=payroll+office;
   let revenue=0,totalSold=0;
   const sales=[];
-  for(const product of state.products.filter(p=>p.stage==="Live")) {
+  for(const product of state.products.filter(p=>p.stage==="Live"&&state.storeOpen)) {
     const quality=clamp(Number(product.spec?.performance||40)*.45+Number(product.spec?.reliability||60)*.3+Number(product.spec?.value||55)*.25,15,100);
     const priceFactor=clamp(1.35-(Number(product.price)||399)/650,.25,1.35);
     const retailPartner=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="retail");
@@ -67,11 +68,13 @@ export function closeMonth(state,balance) {
     revenue+=income;totalSold+=sold;
     if(sold)sales.push(`${product.name}: ${sold.toLocaleString()} sold`);
   }
+  const subscriptionRevenue=state.subscription&&state.storeOpen?round(state.fans*.75):0;
+  revenue+=subscriptionRevenue;
   state.cash+=revenue;
   if(totalSold)state.fans+=Math.max(1,round(totalSold*.12));
   state.month++;
   if(state.month>12){state.month=1;state.year++;state.fans=round(state.fans*1.08);state.news.push("A new year begins. Consumer expectations and technology continue to evolve.");}
-  state.lastMonth={operatingCost,revenue,totalSold,net:revenue-operatingCost};
+  state.lastMonth={operatingCost,revenue,subscriptionRevenue,totalSold,net:revenue-operatingCost};
   state.news.push(`Month closed: ${moneyLabel(revenue)} sales revenue, ${moneyLabel(operatingCost)} operating costs, ${totalSold.toLocaleString()} units sold.`);
   for(const line of sales)state.news.push(line+".");
   return state.lastMonth;
