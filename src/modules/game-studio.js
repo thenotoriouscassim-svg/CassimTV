@@ -11,7 +11,8 @@ export function createGameProject(state,{name,genre,scale="Indie",configuration=
   const engine=configuration["GAME ENGINE"]||"Standard Engine";
   if(engine==="In-house Engine"&&!(state.engines||[]).length)throw new Error("Develop an in-house engine before selecting it.");
   if((state.gameProjects||[]).some(p=>p.name.toLowerCase()===title.toLowerCase()))throw new Error("A project with that title already exists.");
-  const project={id:String(Date.now()),name:title,genre,scale,configuration,status:"In development",progress:0,engine,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.length)))};
+  const licensedIp=(state.gameLicenses||[]).find(x=>x.title.toLowerCase()===title.toLowerCase());
+  const project={id:String(Date.now()),name:title,genre,scale,configuration,status:"In development",progress:0,engine,licensedIp:licensedIp?{title:licensedIp.title,developer:licensedIp.developer,rating:licensedIp.rating}:null,workRequired:SCALE[scale].work,monthlyCost:SCALE[scale].monthlyCost,createdAt:{year:state.year,month:state.month},teamSkill:round((state.employees.reduce((sum,e)=>sum+(Number(e.skill)||0),0)/Math.max(1,state.employees.length)))};
   state.gameProjects=state.gameProjects||[];
   state.gameProjects.push(project);
   state.news.push("Development started on "+title+".");
@@ -47,7 +48,8 @@ export function publishGame(state,projectId) {
   state.cash-=terms.marketing;
   const quality=Math.max(20,Number(project.quality)||50);
   const publisher=(state.contracts||[]).some(x=>(typeof x==="string"?x:x.id)==="publishing");
-  const units=round(terms.baseUnits*(quality/65)*(1+state.fans/25000)*(publisher?1.1:1));
+  const ipBonus=project.licensedIp?1.2:1;
+  const units=round(terms.baseUnits*(quality/65)*(1+state.fans/25000)*(publisher?1.1:1)*ipBonus);
   const retailPrice=Math.max(1,Number(project.configuration?.price)||terms.price);
   const revenue=units*retailPrice;
   project.status="Published";
