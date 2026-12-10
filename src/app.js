@@ -2,12 +2,14 @@ import "./styles.css";
 import balance from "./data/balance.json";
 import translations from "./data/i18n.json";
 import { askJarvis } from "./ai/jarvis.js";
+import { getProductWizard, availableParts, createProduct, wizardProgress } from "./modules/product-designer.js";
 
 const STORAGE_KEY="console-empire-save-v1";
 const fresh=()=>({company:"Nova Interactive",country:"South Africa",player:"Founder",role:"CEO",cash:balance.startingCash,fans:balance.startingFans,year:balance.startingYear,month:balance.startingMonth,office:1,employees:[{id:1,name:"Mika Chen",role:"Designer",skill:62},{id:2,name:"Ethan Cole",role:"Engineer",skill:58},{id:3,name:"Amara Dlamini",role:"Coder",skill:65}],products:[],research:[],news:["A new generation of interactive entertainment is taking shape."],language:"en",tutorial:0});
 let state=load();
 let page="dashboard";
 let toastTimer;
+let designDraft=null;
 function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch{return fresh()}}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));toast("Progress saved to this device.");}
 function money(n){return new Intl.NumberFormat("en-ZA",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n)}
@@ -42,6 +44,9 @@ function renderScreen(){
  };
  screen.innerHTML=(views[page]||dashboard)();
  screen.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>action(b.dataset.action));
+ screen.querySelectorAll("[data-style]").forEach(b=>b.onclick=()=>{designDraft.style=b.dataset.style;renderScreen()});
+ screen.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{designDraft.color=b.dataset.color;renderScreen()});
+ screen.querySelectorAll("[data-component]").forEach(b=>b.onchange=()=>{const id=b.dataset.component;designDraft.parts=b.checked?[...new Set([...designDraft.parts,id])]:designDraft.parts.filter(x=>x!==id)});
 }
 function dashboard(){return `
 <div class="welcome"><div><span class="eyebrow">EXECUTIVE OVERVIEW</span><h2>Build what comes next.</h2><p>Your first chapter in the entertainment industry starts here.</p></div><div class="orb"><span>CE</span></div></div>
@@ -55,15 +60,23 @@ function office(){const tier=balance.officeLevels[state.office-1],next=balance.o
 ${card(tier.name,`<div class="office-visual"><div class="office-building"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b>LEVEL 0${tier.level}</b><p>Team capacity: ${state.employees.length} / ${tier.capacity}</p></div></div>`, "HEADQUARTERS")}
 ${card("Your people",state.employees.map(e=>`<div class="employee"><div class="employee-avatar">${e.name.split(" ").map(x=>x[0]).join("")}</div><div class="employee-info"><b>${escapeHtml(e.name)}</b><small>${e.role} · Skill ${e.skill}</small></div><span class="skill-pill">${e.skill}</span></div>`).join("")+`<button class="secondary-btn full" data-action="hire">＋ Hire a junior specialist · $18,000</button>`)}
 ${card("Next office expansion",next?`<p class="muted">Upgrade to ${next.name} and expand capacity to ${next.capacity} employees.</p><button class="primary-btn full" data-action="upgrade">Upgrade · ${money(next.cost)} →</button>`:"<p>Your company has reached the highest office tier.</p>")}`}
-function design(){return `
-<div class="page-heading"><span class="eyebrow">PRODUCT ENGINEERING</span><h2>Design laboratory</h2><p>Four product families. One opportunity to define a generation.</p></div>
-<div class="product-grid">
-<button class="product-tile" data-action="new-console"><div class="hardware console-art"><i></i></div><b>Home console</b><small>Living-room power</small><span>START DESIGN ↗</span></button>
-<button class="product-tile" data-action="new-gamepad"><div class="hardware pad-art"><i></i></div><b>Gamepad</b><small>Precision in your hands</small><span>START DESIGN ↗</span></button>
-<button class="product-tile" data-action="new-handheld"><div class="hardware handheld-art"><i></i></div><b>Handheld</b><small>Play beyond the room</small><span>START DESIGN ↗</span></button>
-<button class="product-tile" data-action="new-vr"><div class="hardware vr-art"><i></i></div><b>VR headset</b><small>Step into new worlds</small><span>START DESIGN ↗</span></button>
-</div>
-${card("Your portfolio",state.products.length?state.products.map(p=>`<p class="portfolio-row"><b>${escapeHtml(p.name)}</b><span>${p.family} · ${p.stage}</span></p>`).join(""):"<p class='muted'>No products yet. Start with a home console prototype and give your company a flagship.</p>")}`}
+function design(){
+ if(designDraft)return designWizard();
+ return `<div class="page-heading"><span class="eyebrow">PRODUCT ENGINEERING</span><h2>Design laboratory</h2><p>Build your hardware from the shell up.</p></div><div class="product-grid">
+<button class="product-tile" data-action="new-console"><div class="hardware console-art"><i></i></div><b>Home console</b><small>Living-room power</small><span>DESIGN HARDWARE ↗</span></button>
+<button class="product-tile" data-action="new-gamepad"><div class="hardware pad-art"><i></i></div><b>Gamepad</b><small>Precision in your hands</small><span>DESIGN HARDWARE ↗</span></button>
+<button class="product-tile" data-action="new-handheld"><div class="hardware handheld-art"><i></i></div><b>Handheld</b><small>Play beyond the room</small><span>DESIGN HARDWARE ↗</span></button>
+<button class="product-tile" data-action="new-vr"><div class="hardware vr-art"><i></i></div><b>VR headset</b><small>Step into new worlds</small><span>DESIGN HARDWARE ↗</span></button></div>
+${card("Your portfolio",state.products.length?state.products.map(p=>`<p class="portfolio-row"><b>${escapeHtml(p.name)}</b><span>${p.family} · ${p.stage}</span></p>`).join(""):"<p class='muted'>Your product portfolio is empty. Start designing your first device.</p>")}`;
+}
+function designWizard(){
+ const w=getProductWizard(designDraft.family),p=wizardProgress(designDraft.family,designDraft.step),s=designDraft.step;let body="";
+ if(s===0)body=`<label class="field-label">PRODUCT NAME</label><input id="draftName" class="field" maxlength="36" placeholder="Name your device" value="${escapeHtml(designDraft.name)}">`;
+ else if(s===1)body=`<label class="field-label">CHASSIS / FORM FACTOR</label><div class="choice-grid">${w.styles.map(x=>`<button class="choice ${designDraft.style===x?"selected":""}" data-style="${escapeHtml(x)}">${escapeHtml(x)}</button>`).join("")}</div><label class="field-label">FINISH</label><div class="choice-grid">${w.colors.map(x=>`<button class="choice ${designDraft.color===x?"selected":""}" data-color="${escapeHtml(x)}">${escapeHtml(x)}</button>`).join("")}</div>`;
+ else if(s>=2&&s<=7){const cats={homeConsole:["CPU","GPU","RAM","Storage","Cooling"],gamepad:["Controls","Haptics"],handheld:["Display","Battery"],vr:["Optics","Tracking"]}[designDraft.family];const cat=cats[Math.min(s-2,cats.length-1)];const items=availableParts(designDraft.family,state.year).filter(x=>x.category===cat);body=`<div class="component-heading"><b>${cat} selection</b><span class="tag">ERA ${state.year}</span></div><p class="muted">Choose the components for this subsystem.</p>${items.length?items.map(x=>`<label class="component-option"><input type="checkbox" data-component="${x.id}" ${designDraft.parts.includes(x.id)?"checked":""}><span><b>${escapeHtml(x.name)}</b><small>${x.category} · ${x.era} · ${money(x.cost)}</small></span><strong>${x.performance} PWR</strong></label>`).join(""):"<p class='muted'>No parts available in this era. Continue to the next stage.</p>"}`;}
+ else body=`<label class="field-label">TARGET RETAIL PRICE (USD)</label><input id="draftPrice" class="field" type="number" min="1" value="${designDraft.price}"><p class="muted">The production cost is calculated from your selected components.</p>`;
+ return `<div class="page-heading"><span class="eyebrow">HARDWARE DESIGN WORKSHOP</span><h2>${escapeHtml(w.label)}</h2><p>Configure your next product.</p></div><div class="wizard-progress"><div><b>STEP ${p.current} / ${p.total}</b><span>${p.percent}% COMPLETE</span></div><i><em style="width:${p.percent}%"></em></i></div>${card(p.title,body)}<div class="wizard-actions"><button class="secondary-btn" data-action="wizard-back" ${s===0?"disabled":""}>← Back</button><button class="primary-btn" data-action="wizard-next">${s===8?"Build prototype":"Continue →"}</button></div><button class="text-button" data-action="wizard-cancel">Cancel design</button>`;
+}
 function studio(){return `
 <div class="page-heading"><span class="eyebrow">CREATIVE DIVISION</span><h2>Game studio</h2><p>Create original experiences that give your hardware a reason to exist.</p></div>
 ${card("New game project",`<label class="field-label">GAME TITLE</label><input id="gameName" class="field" placeholder="e.g. Echoes of Meridian" maxlength="40"><div class="form-grid"><div><label class="field-label">GENRE</label><select id="genre" class="field"><option>Adventure</option><option>Action</option><option>Racing</option><option>Strategy</option><option>Role-playing</option><option>Sports</option><option>Simulation</option></select></div><div><label class="field-label">SCALE</label><select id="scale" class="field"><option>Indie</option><option>AA</option><option>AAA</option></select></div></div><button class="primary-btn full" data-action="create-game">Create development brief →</button>`)}
@@ -83,7 +96,10 @@ function action(type){
  if(type==="hire"){if(state.cash<18000)return toast("Not enough capital.");state.cash-=18000;const roles=["Designer","Coder","Engineer","Marketer"];const names=["Noah Patel","Zara Mokoena","Leo Fischer","Maya Okafor","Aiden Brooks"];state.employees.push({id:Date.now(),name:names[state.employees.length%names.length],role:roles[state.employees.length%4],skill:45+Math.floor(Math.random()*20)});saveSilent();render();toast("A new specialist joined your team.");}
  if(type==="upgrade"){const next=balance.officeLevels[state.office];if(!next||state.cash<next.cost)return toast("Insufficient capital for this upgrade.");state.cash-=next.cost;state.office++;saveSilent();render();toast("Headquarters upgraded.");}
  if(type==="advisor"){const el=document.querySelector("#advisor");el.textContent="JARVIS is reviewing the current market...";askJarvis("advisor",{company:state.company,cash:state.cash,fans:state.fans,year:state.year}).then(r=>{if(el.isConnected)el.textContent=typeof r==="string"?r:r.text||r.message||JSON.stringify(r)})}
- if(type.startsWith("new-")){const family=({"new-console":"Home console","new-gamepad":"Gamepad","new-handheld":"Handheld","new-vr":"VR headset"})[type];const name=prompt("Name your "+family+" prototype:",family==="Home console"?"Nova One":family+" Prototype");if(!name)return;state.products.push({id:Date.now(),name,family,stage:"Concept",price:family==="Home console"?399:99,spec:{performance:55,reliability:70,thermals:65}});saveSilent();render();toast("Prototype created. Component configuration is next in the design roadmap.");}
+ if(type.startsWith("new-")){const family=({"new-console":"homeConsole","new-gamepad":"gamepad","new-handheld":"handheld","new-vr":"vr"})[type];const w=getProductWizard(family);designDraft={family,step:0,name:"",style:w.styles[0],color:w.colors[0],price:family==="homeConsole"?399:99,parts:[]};renderScreen();return;}
+ if(type==="wizard-cancel"){designDraft=null;renderScreen();return;}
+ if(type==="wizard-back"){if(designDraft.step>0)designDraft.step--;renderScreen();return;}
+ if(type==="wizard-next"){const s=designDraft.step;if(s===0){const n=document.querySelector("#draftName").value.trim();if(!n)return toast("Enter a product name.");designDraft.name=n;}if(s===8){const price=Number(document.querySelector("#draftPrice").value);if(!Number.isFinite(price)||price<1)return toast("Enter a valid price.");designDraft.price=price;try{const product=createProduct({id:Date.now(),...designDraft,year:state.year});state.products.push(product);state.news.push(product.name+" entered the hardware prototype programme.");designDraft=null;saveSilent();render();toast("Prototype created with your selected components.");}catch(e){toast(e.message)}return;}designDraft.step++;renderScreen();return;}
  if(type==="create-game"){const name=document.querySelector("#gameName").value.trim();if(!name)return toast("Give your game a title first.");const genre=document.querySelector("#genre").value,scale=document.querySelector("#scale").value;state.news.push(`Studio opened a ${scale} ${genre.toLowerCase()} project: ${name}.`);saveSilent();render();toast("Development brief created.");}
  if(type==="campaign"){if(state.cash<35000)return toast("Insufficient capital.");state.cash-=35000;state.fans+=Math.round(500+Math.random()*700);saveSilent();render();toast("Awareness campaign completed.");}
  if(type==="research"){if(state.cash<25000)return toast("Insufficient capital.");state.cash-=25000;state.research.push("Foundation research "+state.research.length);saveSilent();render();toast("Research programme funded.");}
