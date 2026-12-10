@@ -1,0 +1,32 @@
+{
+  "homeConsole":[
+    {"id":"cpu-8bit","name":"8-bit custom core","category":"CPU","era":1980,"cost":12,"power":3,"heat":4,"performance":12,"reliability":88},
+    {"id":"cpu-16bit","name":"16-bit custom core","category":"CPU","era":1986,"cost":28,"power":6,"heat":7,"performance":25,"reliability":86},
+    {"id":"cpu-risc","name":"RISC multi-core design","category":"CPU","era":1994,"cost":74,"power":16,"heat":18,"performance":48,"reliability":84},
+    {"id":"cpu-modern","name":"Hybrid vector architecture","category":"CPU","era":2012,"cost":210,"power":42,"heat":38,"performance":88,"reliability":89},
+    {"id":"gpu-raster","name":"Dedicated raster processor","category":"GPU","era":1990,"cost":48,"power":15,"heat":14,"performance":35,"reliability":86},
+    {"id":"gpu-unified","name":"Unified shader array","category":"GPU","era":2006,"cost":145,"power":38,"heat":32,"performance":76,"reliability":88},
+    {"id":"ram-sdram","name":"SDRAM 16 MB","category":"RAM","era":1996,"cost":22,"power":4,"heat":3,"performance":28,"reliability":92},
+    {"id":"ram-ddr5","name":"DDR5 16 GB","category":"RAM","era":2020,"cost":85,"power":8,"heat":6,"performance":91,"reliability":94},
+    {"id":"storage-disc","name":"Optical disc drive","category":"Storage","era":1994,"cost":38,"power":9,"heat":10,"performance":34,"reliability":82},
+    {"id":"storage-nvme","name":"NVMe solid-state module","category":"Storage","era":2018,"cost":110,"power":7,"heat":12,"performance":94,"reliability":93},
+    {"id":"cool-fan","name":"Single axial fan","category":"Cooling","era":1990,"cost":8,"power":2,"heat":-12,"performance":0,"reliability":85},
+    {"id":"cool-vapor","name":"Vapor chamber assembly","category":"Cooling","era":2015,"cost":34,"power":1,"heat":-24,"performance":2,"reliability":91}
+  ],
+  "gamepad":[
+    {"id":"pad-membrane","name":"Membrane button set","category":"Controls","era":1980,"cost":3,"power":0,"heat":0,"performance":18,"reliability":86},
+    {"id":"pad-hall","name":"Hall-effect analog modules","category":"Controls","era":2018,"cost":12,"power":1,"heat":0,"performance":91,"reliability":96},
+    {"id":"pad-rumble","name":"Dual vibration motors","category":"Haptics","era":1997,"cost":5,"power":4,"heat":1,"performance":35,"reliability":85},
+    {"id":"pad-adaptive","name":"Adaptive trigger assembly","category":"Haptics","era":2020,"cost":19,"power":5,"heat":2,"performance":88,"reliability":89}
+  ],
+  "handheld":[
+    {"id":"hand-lcd","name":"Reflective colour LCD","category":"Display","era":1990,"cost":18,"power":5,"heat":2,"performance":25,"reliability":87},
+    {"id":"hand-oled","name":"Low-power OLED panel","category":"Display","era":2017,"cost":66,"power":8,"heat":3,"performance":88,"reliability":92},
+    {"id":"hand-battery","name":"Lithium polymer pack","category":"Battery","era":2000,"cost":22,"power":-18,"heat":0,"performance":62,"reliability":88}
+  ],
+  "vr":[
+    {"id":"vr-fresnel","name":"Fresnel lens pair","category":"Optics","era":2014,"cost":30,"power":0,"heat":0,"performance":48,"reliability":85},
+    {"id":"vr-pancake","name":"Pancake optical stack","category":"Optics","era":2021,"cost":74,"power":1,"heat":1,"performance":89,"reliability":90},
+    {"id":"vr-insideout","name":"Inside-out tracking cameras","category":"Tracking","era":2018,"cost":52,"power":7,"heat":5,"performance":84,"reliability":87}
+  ]
+}
