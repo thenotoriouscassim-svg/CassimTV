@@ -1,0 +1,6 @@
+{
+  "homeConsole":{"label":"Home console","pages":["Identity","Case & finish","CPU","GPU","Memory","Storage","Cooling & power","Connectivity & media","Price & production"],"styles":["Monolith","Slimline","Tower","Cube","Retro wedge","Modular stack"],"colors":["Graphite","Arctic","Midnight blue","Warm silver","Signal orange"]},
+  "gamepad":{"label":"Gamepad","pages":["Identity","Shape & shell","Grip materials","Buttons & sticks","Triggers","Sensors & haptics","Battery","Wireless & ports","Price & production"],"styles":["Symmetric","Offset sticks","Compact","Pro grip","Arc shell"],"colors":["Graphite","Arctic","Violet","Signal orange","Forest"]},
+  "handheld":{"label":"Handheld","pages":["Identity","Form factor","Display","CPU & GPU","Memory & storage","Battery & cooling","Controls","Wireless & audio","Price & production"],"styles":["Clamshell","Slab","Slider","Foldable","Detachable controls","Dual-screen","Hybrid dock"],"colors":["Graphite","Arctic","Coral","Forest","Silver"]},
+  "vr":{"label":"VR headset","pages":["Identity","Visor design","Display & lenses","Compute","Tracking cameras","Sensors & audio","Comfort & cooling","Connectivity","Price & production"],"styles":["Visor","Standalone shell","Tethered visor","Mixed-reality frame","Compact halo"],"colors":["Graphite","Arctic","Pearl","Violet","Silver"]}
+}
