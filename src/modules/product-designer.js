@@ -1,0 +1,50 @@
+import families from "../data/product-families.json";
+import parts from "../data/components.json";
+
+export function getProductWizard(family) {
+  const definition=families[family];
+  if(!definition)throw new Error("Unknown product family: "+family);
+  return {...definition,key:family,totalPages:definition.pages.length};
+}
+
+export function availableParts(family,year) {
+  const key=({homeConsole:"homeConsole",gamepad:"gamepad",handheld:"handheld",vr:"vr"})[family];
+  return (parts[key]||[]).filter(part=>part.era<=year).map(part=>({...part,available:true}));
+}
+
+export function createProduct({id=Date.now(),name,family,year=1985,price=399,style,color,selectedParts=[]}) {
+  const wizard=getProductWizard(family);
+  if(!String(name||"").trim())throw new Error("Product name is required.");
+  if(!wizard.styles.includes(style))throw new Error("Choose a valid case or form style.");
+  if(!wizard.colors.includes(color))throw new Error("Choose a valid finish.");
+  const catalog=availableParts(family,year);
+  const chosen=selectedParts.map(partId=>{
+    const part=catalog.find(item=>item.id===partId);
+    if(!part)throw new Error("A selected component is not available in this era.");
+    return part;
+  });
+  const cost=chosen.reduce((sum,p)=>sum+p.cost,0);
+  const performance=chosen.length?chosen.reduce((sum,p)=>sum+p.performance,0)/chosen.length:35;
+  const reliability=chosen.length?chosen.reduce((sum,p)=>sum+p.reliability,0)/chosen.length:65;
+  const heat=chosen.reduce((sum,p)=>sum+Math.max(0,p.heat),0);
+  const cooling=chosen.reduce((sum,p)=>sum+Math.max(0,-p.heat),0);
+  return {
+    id:String(id),name:String(name).trim(),family,year,price:Number(price)||0,style,color,
+    stage:"Concept",revision:1,parts:chosen.map(({id,name,category})=>({id,name,category})),
+    manufacturingCost:Math.round(cost),spec:{
+      performance:Math.round(Math.min(100,performance)),
+      reliability:Math.round(reliability),
+      thermals:Math.round(Math.max(0,Math.min(100,78+cooling-heat))),
+      noise:Math.round(Math.max(10,Math.min(100,82-heat*.7))),
+      battery:family==="handheld"?65:family==="gamepad"?75:45,
+      stability:70,library:20,
+      value:Math.round(Math.max(0,Math.min(100,100-(Number(price)||0)/12)))
+    }
+  };
+}
+
+export function wizardProgress(family,pageIndex) {
+  const wizard=getProductWizard(family);
+  const current=Math.max(0,Math.min(wizard.totalPages-1,pageIndex));
+  return {current:current+1,total:wizard.totalPages,percent:Math.round((current+1)/wizard.totalPages*100),title:wizard.pages[current],canGoBack:current>0,canGoNext:current<wizard.totalPages-1};
+}
