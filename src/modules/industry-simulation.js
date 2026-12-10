@@ -1,0 +1,73 @@
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const round=n=>Math.round(Number(n)||0);
+
+export function unitManufacturingCost(product) {
+  const componentCost=Math.max(0,Number(product.manufacturingCost)||0);
+  return Math.max(18,round(componentCost*1.55+24));
+}
+
+export function launchProduct(state,productId) {
+  const product=state.products.find(p=>String(p.id)===String(productId));
+  if(!product)throw new Error("Product not found.");
+  if(product.stage==="Live")throw new Error("This product is already on sale.");
+  const marketing=45000;
+  const unitCost=unitManufacturingCost(product);
+  const openingStock=300;
+  const production=unitCost*openingStock;
+  const total=marketing+production;
+  if(state.cash<total)throw new Error("Not enough capital for launch marketing and the first 300 units.");
+  state.cash-=total;
+  product.stage="Live";
+  product.unitCost=unitCost;
+  product.inventory=(Number(product.inventory)||0)+openingStock;
+  product.unitsSold=Number(product.unitsSold)||0;
+  product.lifetimeRevenue=Number(product.lifetimeRevenue)||0;
+  product.launchMonth={year:state.year,month:state.month};
+  state.news.push(`${product.name} launched with ${openingStock.toLocaleString()} units in stock.`);
+  return {marketing,production,openingStock,unitCost};
+}
+
+export function manufactureUnits(state,productId,units=500) {
+  const product=state.products.find(p=>String(p.id)===String(productId));
+  if(!product||product.stage!=="Live")throw new Error("Only launched products can be manufactured.");
+  const count=clamp(round(units),100,5000);
+  const unitCost=Number(product.unitCost)||unitManufacturingCost(product);
+  const cost=count*unitCost;
+  if(state.cash<cost)throw new Error("Insufficient capital for this production run.");
+  state.cash-=cost;
+  product.inventory=(Number(product.inventory)||0)+count;
+  state.news.push(`${count.toLocaleString()} additional ${product.name} units entered production.`);
+  return {units:count,cost};
+}
+
+export function closeMonth(state,balance) {
+  const payroll=state.employees.length*balance.monthlyCosts.employee;
+  const office=balance.monthlyCosts.officeBase*state.office;
+  const operatingCost=payroll+office;
+  if(state.cash<operatingCost)throw new Error("Insufficient funds to cover monthly operations.");
+  state.cash-=operatingCost;
+  let revenue=0,totalSold=0;
+  const sales=[];
+  for(const product of state.products.filter(p=>p.stage==="Live")) {
+    const quality=clamp(Number(product.spec?.performance||40)*.45+Number(product.spec?.reliability||60)*.3+Number(product.spec?.value||55)*.25,15,100);
+    const priceFactor=clamp(1.35-(Number(product.price)||399)/650,.25,1.35);
+    const demand=Math.max(1,round((state.fans*.035+18)*(quality/65)*priceFactor));
+    const sold=Math.min(Number(product.inventory)||0,demand);
+    const income=sold*(Number(product.price)||0);
+    product.inventory=Math.max(0,(Number(product.inventory)||0)-sold);
+    product.unitsSold=(Number(product.unitsSold)||0)+sold;
+    product.lifetimeRevenue=(Number(product.lifetimeRevenue)||0)+income;
+    revenue+=income;totalSold+=sold;
+    if(sold)sales.push(`${product.name}: ${sold.toLocaleString()} sold`);
+  }
+  state.cash+=revenue;
+  if(totalSold)state.fans+=Math.max(1,round(totalSold*.12));
+  state.month++;
+  if(state.month>12){state.month=1;state.year++;state.fans=round(state.fans*1.08);state.news.push("A new year begins. Consumer expectations and technology continue to evolve.");}
+  state.lastMonth={operatingCost,revenue,totalSold,net:revenue-operatingCost};
+  state.news.push(`Month closed: ${moneyLabel(revenue)} sales revenue, ${moneyLabel(operatingCost)} operating costs, ${totalSold.toLocaleString()} units sold.`);
+  for(const line of sales)state.news.push(line+".");
+  return state.lastMonth;
+}
+
+function moneyLabel(value){return "$"+round(value).toLocaleString("en-US");}
