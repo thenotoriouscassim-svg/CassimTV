@@ -103,7 +103,7 @@
     ],
     "subsystems": [
       "Display",
-      "CPU",
+      "CPU & GPU",
       "Memory & storage",
       "Battery",
       "Controls",
