@@ -29,3 +29,10 @@
 .preview-device.shape-slider{width:125px;height:58px;border-radius:8px}
 .preview-device.shape-foldable{height:82px;border-radius:10px;box-shadow:inset 0 -3px 0 #33495b,0 12px 18px #0008}
 .preview-device.shape-halo{border-radius:50% 50% 18px 18px}
+
+
+.preview-specs,.preview-cost{display:block;color:#9fc7df;font-size:8px;letter-spacing:.6px;margin-top:7px}
+.preview-cost{color:#e8ca8c}
+.parts-list .part-row input{accent-color:#e7c47a;width:15px;height:15px;flex:0 0 auto}
+.parts-list .part-row:has(input:checked){background:#29455b}
+.parts-list .part-row:has(input:checked) b{color:#f1d18b}
