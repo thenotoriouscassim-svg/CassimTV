@@ -3,14 +3,15 @@ import balance from "./data/balance.json";
 import translations from "./data/i18n.json";
 import { askJarvis } from "./ai/jarvis.js";
 import { getProductWizard, availableParts, createProduct, wizardProgress } from "./modules/product-designer.js";
+import { launchProduct, manufactureUnits, closeMonth } from "./modules/industry-simulation.js";
 
 const STORAGE_KEY="console-empire-save-v1";
-const fresh=()=>({company:"Nova Interactive",country:"South Africa",player:"Founder",role:"CEO",cash:balance.startingCash,fans:balance.startingFans,year:balance.startingYear,month:balance.startingMonth,office:1,employees:[{id:1,name:"Mika Chen",role:"Designer",skill:62},{id:2,name:"Ethan Cole",role:"Engineer",skill:58},{id:3,name:"Amara Dlamini",role:"Coder",skill:65}],products:[],research:[],news:["A new generation of interactive entertainment is taking shape."],language:"en",tutorial:0});
+const fresh=()=>({company:"Nova Interactive",country:"South Africa",player:"Founder",role:"CEO",cash:balance.startingCash,fans:balance.startingFans,year:balance.startingYear,month:balance.startingMonth,office:1,employees:[{id:1,name:"Mika Chen",role:"Designer",skill:62},{id:2,name:"Ethan Cole",role:"Engineer",skill:58},{id:3,name:"Amara Dlamini",role:"Coder",skill:65}],products:[],research:[],lastMonth:null,news:["A new generation of interactive entertainment is taking shape."],language:"en",tutorial:0});
 let state=load();
 let page="dashboard";
 let toastTimer;
 let designDraft=null;
-function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch{return fresh()}}
+function load(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");return {...fresh(),...saved,products:(saved.products||[]).map(p=>({...p,inventory:Number(p.inventory)||0,unitsSold:Number(p.unitsSold)||0,lifetimeRevenue:Number(p.lifetimeRevenue)||0}))}}catch{return fresh()}}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));toast("Progress saved to this device.");}
 function money(n){return new Intl.NumberFormat("en-ZA",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n)}
 function t(k){return translations[state.language]?.[k]||translations.en[k]||k}
@@ -92,7 +93,9 @@ ${card("Available disciplines",["Silicon architecture","Thermal engineering","Me
 ${card("Research budget",`<p class="muted">Invest in research to unlock higher-performing components and more efficient production.</p><button class="primary-btn full" data-action="research">Fund research · $25,000</button>`)}`}
 function action(type){
  if(type==="save")return save();
- if(type==="advance"){const payroll=state.employees.length*balance.monthlyCosts.employee+balance.monthlyCosts.officeBase;if(state.cash<payroll){toast("Insufficient funds to cover monthly operations.");return}state.cash-=payroll;state.month++;if(state.month>12){state.month=1;state.year++;state.fans=Math.round(state.fans*1.08);state.news.push("A new year begins. Analysts are watching the next generation of hardware.");}state.news.push(`Month closed. Operations cost ${money(payroll)}.`);saveSilent();render();toast("A month has passed. Operations settled.");}
+ if(type==="advance"){try{closeMonth(state,balance);saveSilent();render();toast(`Month closed. Net result: ${money(state.lastMonth.net)}.`)}catch(e){toast(e.message)}return;}
+ if(type.startsWith("launch:")){try{const result=launchProduct(state,type.split(":")[1]);saveSilent();render();toast(`Launch funded. ${result.openingStock} units manufactured.`)}catch(e){toast(e.message)}return;}
+ if(type.startsWith("manufacture:")){try{const result=manufactureUnits(state,type.split(":")[1],500);saveSilent();render();toast(`${result.units} units manufactured for ${money(result.cost)}.`)}catch(e){toast(e.message)}return;}
  if(type==="hire"){if(state.cash<18000)return toast("Not enough capital.");state.cash-=18000;const roles=["Designer","Coder","Engineer","Marketer"];const names=["Noah Patel","Zara Mokoena","Leo Fischer","Maya Okafor","Aiden Brooks"];state.employees.push({id:Date.now(),name:names[state.employees.length%names.length],role:roles[state.employees.length%4],skill:45+Math.floor(Math.random()*20)});saveSilent();render();toast("A new specialist joined your team.");}
  if(type==="upgrade"){const next=balance.officeLevels[state.office];if(!next||state.cash<next.cost)return toast("Insufficient capital for this upgrade.");state.cash-=next.cost;state.office++;saveSilent();render();toast("Headquarters upgraded.");}
  if(type==="advisor"){const el=document.querySelector("#advisor");el.textContent="JARVIS is reviewing the current market...";askJarvis("advisor",{company:state.company,cash:state.cash,fans:state.fans,year:state.year}).then(r=>{if(el.isConnected)el.textContent=typeof r==="string"?r:r.text||r.message||JSON.stringify(r)})}
@@ -106,3 +109,4 @@ function action(type){
 }
 function saveSilent(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
 shell();
+
