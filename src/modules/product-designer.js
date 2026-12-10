@@ -27,17 +27,36 @@ export function partsForSubsystem(family,subsystem,year) {
   return availableParts(family,year).filter(part=>categories.includes(part.category));
 }
 
+export function summarizeDesign(family,selectedParts=[],year=1985) {
+  const catalog=availableParts(family,year);
+  const selected=[...new Set(selectedParts)].map(id=>catalog.find(part=>part.id===id)).filter(Boolean);
+  const sum=key=>selected.reduce((total,part)=>total+(Number(part[key])||0),0);
+  const average=key=>selected.length?sum(key)/selected.length:0;
+  return {
+    selected:selected.length,
+    componentCost:sum("cost"),
+    performance:Math.round(average("performance")),
+    reliability:Math.round(average("reliability")),
+    powerDraw:sum("power"),
+    heat:sum("heat"),
+    selectedParts:selected
+  };
+}
+
 export function createProduct({id=Date.now(),name,family,year=1985,price=399,style,color,selectedParts=[]}) {
   const wizard=getProductWizard(family);
   if(!String(name||"").trim())throw new Error("Product name is required.");
   if(!wizard.styles.includes(style))throw new Error("Choose a valid case or form style.");
   if(!wizard.colors.includes(color))throw new Error("Choose a valid finish.");
+  if(!Number.isFinite(Number(price))||Number(price)<=0)throw new Error("Retail price must be greater than zero.");
   const catalog=availableParts(family,year);
-  const chosen=selectedParts.map(partId=>{
+  const uniqueIds=[...new Set(selectedParts)];
+  const chosen=uniqueIds.map(partId=>{
     const part=catalog.find(item=>item.id===partId);
     if(!part)throw new Error("A selected component is not available in this era.");
     return part;
   });
+  if(!chosen.length)throw new Error("Select at least one component before building the prototype.");
   const cost=chosen.reduce((sum,p)=>sum+p.cost,0);
   const performance=chosen.length?chosen.reduce((sum,p)=>sum+p.performance,0)/chosen.length:35;
   const reliability=chosen.length?chosen.reduce((sum,p)=>sum+p.reliability,0)/chosen.length:65;
@@ -46,7 +65,7 @@ export function createProduct({id=Date.now(),name,family,year=1985,price=399,sty
   return {
     id:String(id),name:String(name).trim(),family,year,price:Number(price)||0,style,color,
     stage:"Concept",revision:1,parts:chosen.map(({id,name,category})=>({id,name,category})),
-    manufacturingCost:Math.round(cost),spec:{
+    manufacturingCost:Math.round(cost),componentCount:chosen.length,componentIds:chosen.map(p=>p.id),spec:{
       performance:Math.round(Math.min(100,performance)),
       reliability:Math.round(reliability),
       thermals:Math.round(Math.max(0,Math.min(100,78+cooling-heat))),
