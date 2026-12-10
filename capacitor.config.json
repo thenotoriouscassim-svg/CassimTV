@@ -1,0 +1,6 @@
+{
+  "appId": "online.thenotoriouscassim.consoleempire",
+  "appName": "Console Empire",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
