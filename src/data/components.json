@@ -1,32 +1,428 @@
 {
-  "homeConsole":[
-    {"id":"cpu-8bit","name":"8-bit custom core","category":"CPU","era":1980,"cost":12,"power":3,"heat":4,"performance":12,"reliability":88},
-    {"id":"cpu-16bit","name":"16-bit custom core","category":"CPU","era":1986,"cost":28,"power":6,"heat":7,"performance":25,"reliability":86},
-    {"id":"cpu-risc","name":"RISC multi-core design","category":"CPU","era":1994,"cost":74,"power":16,"heat":18,"performance":48,"reliability":84},
-    {"id":"cpu-modern","name":"Hybrid vector architecture","category":"CPU","era":2012,"cost":210,"power":42,"heat":38,"performance":88,"reliability":89},
-    {"id":"gpu-raster","name":"Dedicated raster processor","category":"GPU","era":1990,"cost":48,"power":15,"heat":14,"performance":35,"reliability":86},
-    {"id":"gpu-unified","name":"Unified shader array","category":"GPU","era":2006,"cost":145,"power":38,"heat":32,"performance":76,"reliability":88},
-    {"id":"ram-sdram","name":"SDRAM 16 MB","category":"RAM","era":1996,"cost":22,"power":4,"heat":3,"performance":28,"reliability":92},
-    {"id":"ram-ddr5","name":"DDR5 16 GB","category":"RAM","era":2020,"cost":85,"power":8,"heat":6,"performance":91,"reliability":94},
-    {"id":"storage-disc","name":"Optical disc drive","category":"Storage","era":1994,"cost":38,"power":9,"heat":10,"performance":34,"reliability":82},
-    {"id":"storage-nvme","name":"NVMe solid-state module","category":"Storage","era":2018,"cost":110,"power":7,"heat":12,"performance":94,"reliability":93},
-    {"id":"cool-fan","name":"Single axial fan","category":"Cooling","era":1990,"cost":8,"power":2,"heat":-12,"performance":0,"reliability":85},
-    {"id":"cool-vapor","name":"Vapor chamber assembly","category":"Cooling","era":2015,"cost":34,"power":1,"heat":-24,"performance":2,"reliability":91}
+  "homeConsole": [
+    {
+      "id": "cpu-8bit",
+      "name": "8-bit custom core",
+      "category": "CPU",
+      "era": 1980,
+      "cost": 12,
+      "power": 3,
+      "heat": 4,
+      "performance": 12,
+      "reliability": 88
+    },
+    {
+      "id": "cpu-16bit",
+      "name": "16-bit custom core",
+      "category": "CPU",
+      "era": 1986,
+      "cost": 28,
+      "power": 6,
+      "heat": 7,
+      "performance": 25,
+      "reliability": 86
+    },
+    {
+      "id": "cpu-risc",
+      "name": "RISC multi-core design",
+      "category": "CPU",
+      "era": 1994,
+      "cost": 74,
+      "power": 16,
+      "heat": 18,
+      "performance": 48,
+      "reliability": 84
+    },
+    {
+      "id": "cpu-modern",
+      "name": "Hybrid vector architecture",
+      "category": "CPU",
+      "era": 2012,
+      "cost": 210,
+      "power": 42,
+      "heat": 38,
+      "performance": 88,
+      "reliability": 89
+    },
+    {
+      "id": "gpu-raster",
+      "name": "Dedicated raster processor",
+      "category": "GPU",
+      "era": 1990,
+      "cost": 48,
+      "power": 15,
+      "heat": 14,
+      "performance": 35,
+      "reliability": 86
+    },
+    {
+      "id": "gpu-unified",
+      "name": "Unified shader array",
+      "category": "GPU",
+      "era": 2006,
+      "cost": 145,
+      "power": 38,
+      "heat": 32,
+      "performance": 76,
+      "reliability": 88
+    },
+    {
+      "id": "ram-sdram",
+      "name": "SDRAM 16 MB",
+      "category": "RAM",
+      "era": 1996,
+      "cost": 22,
+      "power": 4,
+      "heat": 3,
+      "performance": 28,
+      "reliability": 92
+    },
+    {
+      "id": "ram-ddr5",
+      "name": "DDR5 16 GB",
+      "category": "RAM",
+      "era": 2020,
+      "cost": 85,
+      "power": 8,
+      "heat": 6,
+      "performance": 91,
+      "reliability": 94
+    },
+    {
+      "id": "storage-disc",
+      "name": "Optical disc drive",
+      "category": "Storage",
+      "era": 1994,
+      "cost": 38,
+      "power": 9,
+      "heat": 10,
+      "performance": 34,
+      "reliability": 82
+    },
+    {
+      "id": "storage-nvme",
+      "name": "NVMe solid-state module",
+      "category": "Storage",
+      "era": 2018,
+      "cost": 110,
+      "power": 7,
+      "heat": 12,
+      "performance": 94,
+      "reliability": 93
+    },
+    {
+      "id": "cool-fan",
+      "name": "Single axial fan",
+      "category": "Cooling",
+      "era": 1990,
+      "cost": 8,
+      "power": 2,
+      "heat": -12,
+      "performance": 0,
+      "reliability": 85
+    },
+    {
+      "id": "cool-vapor",
+      "name": "Vapor chamber assembly",
+      "category": "Cooling",
+      "era": 2015,
+      "cost": 34,
+      "power": 1,
+      "heat": -24,
+      "performance": 2,
+      "reliability": 91
+    },
+    {
+      "id": "media-hdmi",
+      "name": "Digital video and audio interface",
+      "category": "Connectivity & media",
+      "era": 2002,
+      "cost": 14,
+      "power": 1,
+      "heat": 1,
+      "performance": 38,
+      "reliability": 92
+    },
+    {
+      "id": "media-wireless",
+      "name": "Dual-band wireless module",
+      "category": "Connectivity & media",
+      "era": 2008,
+      "cost": 11,
+      "power": 3,
+      "heat": 2,
+      "performance": 52,
+      "reliability": 89
+    }
   ],
-  "gamepad":[
-    {"id":"pad-membrane","name":"Membrane button set","category":"Controls","era":1980,"cost":3,"power":0,"heat":0,"performance":18,"reliability":86},
-    {"id":"pad-hall","name":"Hall-effect analog modules","category":"Controls","era":2018,"cost":12,"power":1,"heat":0,"performance":91,"reliability":96},
-    {"id":"pad-rumble","name":"Dual vibration motors","category":"Haptics","era":1997,"cost":5,"power":4,"heat":1,"performance":35,"reliability":85},
-    {"id":"pad-adaptive","name":"Adaptive trigger assembly","category":"Haptics","era":2020,"cost":19,"power":5,"heat":2,"performance":88,"reliability":89}
+  "gamepad": [
+    {
+      "id": "pad-membrane",
+      "name": "Membrane button set",
+      "category": "Controls",
+      "era": 1980,
+      "cost": 3,
+      "power": 0,
+      "heat": 0,
+      "performance": 18,
+      "reliability": 86
+    },
+    {
+      "id": "pad-hall",
+      "name": "Hall-effect analog modules",
+      "category": "Controls",
+      "era": 2018,
+      "cost": 12,
+      "power": 1,
+      "heat": 0,
+      "performance": 91,
+      "reliability": 96
+    },
+    {
+      "id": "pad-rumble",
+      "name": "Dual vibration motors",
+      "category": "Haptics",
+      "era": 1997,
+      "cost": 5,
+      "power": 4,
+      "heat": 1,
+      "performance": 35,
+      "reliability": 85
+    },
+    {
+      "id": "pad-adaptive",
+      "name": "Adaptive trigger assembly",
+      "category": "Haptics",
+      "era": 2020,
+      "cost": 19,
+      "power": 5,
+      "heat": 2,
+      "performance": 88,
+      "reliability": 89
+    },
+    {
+      "id": "pad-rubber",
+      "name": "Textured elastomer grip",
+      "category": "Grip materials",
+      "era": 1980,
+      "cost": 2,
+      "power": 0,
+      "heat": 0,
+      "performance": 30,
+      "reliability": 90
+    },
+    {
+      "id": "pad-trigger",
+      "name": "Analogue trigger assembly",
+      "category": "Triggers",
+      "era": 1997,
+      "cost": 4,
+      "power": 0,
+      "heat": 0,
+      "performance": 54,
+      "reliability": 86
+    },
+    {
+      "id": "pad-motion",
+      "name": "Six-axis motion sensor",
+      "category": "Sensors & haptics",
+      "era": 2006,
+      "cost": 8,
+      "power": 2,
+      "heat": 1,
+      "performance": 70,
+      "reliability": 88
+    },
+    {
+      "id": "pad-battery",
+      "name": "Rechargeable lithium pack",
+      "category": "Battery",
+      "era": 2005,
+      "cost": 7,
+      "power": -8,
+      "heat": 0,
+      "performance": 56,
+      "reliability": 87
+    },
+    {
+      "id": "pad-wireless",
+      "name": "Low-latency wireless radio",
+      "category": "Wireless & ports",
+      "era": 2002,
+      "cost": 6,
+      "power": 2,
+      "heat": 1,
+      "performance": 60,
+      "reliability": 88
+    }
   ],
-  "handheld":[
-    {"id":"hand-lcd","name":"Reflective colour LCD","category":"Display","era":1990,"cost":18,"power":5,"heat":2,"performance":25,"reliability":87},
-    {"id":"hand-oled","name":"Low-power OLED panel","category":"Display","era":2017,"cost":66,"power":8,"heat":3,"performance":88,"reliability":92},
-    {"id":"hand-battery","name":"Lithium polymer pack","category":"Battery","era":2000,"cost":22,"power":-18,"heat":0,"performance":62,"reliability":88}
+  "handheld": [
+    {
+      "id": "hand-lcd",
+      "name": "Reflective colour LCD",
+      "category": "Display",
+      "era": 1990,
+      "cost": 18,
+      "power": 5,
+      "heat": 2,
+      "performance": 25,
+      "reliability": 87
+    },
+    {
+      "id": "hand-oled",
+      "name": "Low-power OLED panel",
+      "category": "Display",
+      "era": 2017,
+      "cost": 66,
+      "power": 8,
+      "heat": 3,
+      "performance": 88,
+      "reliability": 92
+    },
+    {
+      "id": "hand-battery",
+      "name": "Lithium polymer pack",
+      "category": "Battery",
+      "era": 2000,
+      "cost": 22,
+      "power": -18,
+      "heat": 0,
+      "performance": 62,
+      "reliability": 88
+    },
+    {
+      "id": "hand-cpu",
+      "name": "Low-power mobile processor",
+      "category": "CPU",
+      "era": 1998,
+      "cost": 28,
+      "power": 8,
+      "heat": 8,
+      "performance": 46,
+      "reliability": 86
+    },
+    {
+      "id": "hand-memory",
+      "name": "Unified memory and flash storage",
+      "category": "Memory & storage",
+      "era": 2004,
+      "cost": 24,
+      "power": 3,
+      "heat": 2,
+      "performance": 58,
+      "reliability": 89
+    },
+    {
+      "id": "hand-controls",
+      "name": "Integrated tactile controls",
+      "category": "Controls",
+      "era": 1990,
+      "cost": 6,
+      "power": 0,
+      "heat": 0,
+      "performance": 42,
+      "reliability": 88
+    },
+    {
+      "id": "hand-wireless",
+      "name": "Wireless and stereo audio module",
+      "category": "Wireless & audio",
+      "era": 2001,
+      "cost": 9,
+      "power": 3,
+      "heat": 1,
+      "performance": 52,
+      "reliability": 87
+    }
   ],
-  "vr":[
-    {"id":"vr-fresnel","name":"Fresnel lens pair","category":"Optics","era":2014,"cost":30,"power":0,"heat":0,"performance":48,"reliability":85},
-    {"id":"vr-pancake","name":"Pancake optical stack","category":"Optics","era":2021,"cost":74,"power":1,"heat":1,"performance":89,"reliability":90},
-    {"id":"vr-insideout","name":"Inside-out tracking cameras","category":"Tracking","era":2018,"cost":52,"power":7,"heat":5,"performance":84,"reliability":87}
+  "vr": [
+    {
+      "id": "vr-fresnel",
+      "name": "Fresnel lens pair",
+      "category": "Optics",
+      "era": 2014,
+      "cost": 30,
+      "power": 0,
+      "heat": 0,
+      "performance": 48,
+      "reliability": 85
+    },
+    {
+      "id": "vr-pancake",
+      "name": "Pancake optical stack",
+      "category": "Optics",
+      "era": 2021,
+      "cost": 74,
+      "power": 1,
+      "heat": 1,
+      "performance": 89,
+      "reliability": 90
+    },
+    {
+      "id": "vr-insideout",
+      "name": "Inside-out tracking cameras",
+      "category": "Tracking",
+      "era": 2018,
+      "cost": 52,
+      "power": 7,
+      "heat": 5,
+      "performance": 84,
+      "reliability": 87
+    },
+    {
+      "id": "vr-display",
+      "name": "Dual high-refresh micro displays",
+      "category": "Display & lenses",
+      "era": 2016,
+      "cost": 88,
+      "power": 10,
+      "heat": 8,
+      "performance": 82,
+      "reliability": 88
+    },
+    {
+      "id": "vr-compute",
+      "name": "Dedicated spatial compute module",
+      "category": "Compute",
+      "era": 2018,
+      "cost": 96,
+      "power": 24,
+      "heat": 20,
+      "performance": 86,
+      "reliability": 87
+    },
+    {
+      "id": "vr-sensors",
+      "name": "Spatial audio and inertial sensor suite",
+      "category": "Sensors & audio",
+      "era": 2016,
+      "cost": 42,
+      "power": 6,
+      "heat": 4,
+      "performance": 76,
+      "reliability": 89
+    },
+    {
+      "id": "vr-comfort",
+      "name": "Active airflow and balanced head strap",
+      "category": "Comfort & cooling",
+      "era": 2018,
+      "cost": 25,
+      "power": 2,
+      "heat": -8,
+      "performance": 58,
+      "reliability": 91
+    },
+    {
+      "id": "vr-connect",
+      "name": "High-bandwidth wired and wireless link",
+      "category": "Connectivity",
+      "era": 2019,
+      "cost": 32,
+      "power": 5,
+      "heat": 3,
+      "performance": 80,
+      "reliability": 90
+    }
   ]
 }
