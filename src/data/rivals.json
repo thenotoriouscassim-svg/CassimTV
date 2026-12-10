@@ -1,0 +1,10 @@
+[
+  {"id":"asterion","name":"Asterion Systems","country":"United States","style":"premium performance","ceo":"Mara Voss","cash":82000000,"fans":420000},
+  {"id":"kestrel","name":"Kestrel Interactive","country":"United Kingdom","style":"accessible family entertainment","ceo":"Oliver Shaw","cash":51000000,"fans":310000},
+  {"id":"hanami","name":"Hanami Digital","country":"Japan","style":"compact engineering and first-party games","ceo":"Keiko Tanaka","cash":97000000,"fans":690000},
+  {"id":"voltage","name":"Voltage Works","country":"Germany","style":"high-end technical hardware","ceo":"Lukas Weber","cash":64000000,"fans":270000},
+  {"id":"redwood","name":"Redwood Entertainment","country":"Canada","style":"creator-friendly platforms","ceo":"Avery Brooks","cash":39000000,"fans":190000},
+  {"id":"solstice","name":"Solstice Media","country":"South Korea","style":"connected services and displays","ceo":"Min Seo","cash":76000000,"fans":510000},
+  {"id":"atlas","name":"Atlas Play","country":"France","style":"bold design and premium accessories","ceo":"Camille Laurent","cash":44000000,"fans":230000},
+  {"id":"orbit","name":"Orbit Foundry","country":"Sweden","style":"efficient modular systems","ceo":"Freja Lind","cash":33000000,"fans":160000}
+]
