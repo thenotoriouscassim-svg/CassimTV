@@ -1,0 +1,18 @@
+{
+  "en":{"company":"Company","cash":"Cash","fans":"Fans","year":"Year","dashboard":"Dashboard","office":"Offices","design":"Design Lab","studio":"Game Studio","market":"Market","research":"Research","save":"Save"},
+  "af":{"company":"Maatskappy","cash":"Kontant","fans":"Aanhangers","year":"Jaar","dashboard":"Paneelbord","office":"Kantore","design":"Ontwerplaboratorium","studio":"Speletjiestudio","market":"Mark","research":"Navorsing","save":"Stoor"},
+  "zu":{"company":"Inkampani","cash":"Imali","fans":"Abalandeli","year":"Unyaka","dashboard":"Ibhodi","office":"Amahhovisi","design":"Isitudiyo Sokuklama","studio":"Isitudiyo Semidlalo","market":"Imakethe","research":"Ucwaningo","save":"Gcina"},
+  "xh":{"company":"Inkampani","cash":"Imali","fans":"Abalandeli","year":"Unyaka","dashboard":"Ideshibhodi","office":"Iiofisi","design":"Uyilo","studio":"Isitudiyo Semidlalo","market":"Imarike","research":"Uphando","save":"Gcina"},
+  "fr":{"company":"Entreprise","cash":"Trésorerie","fans":"Fans","year":"Année","dashboard":"Tableau de bord","office":"Bureaux","design":"Atelier","studio":"Studio de jeux","market":"Marché","research":"Recherche","save":"Sauvegarder"},
+  "de":{"company":"Unternehmen","cash":"Guthaben","fans":"Fans","year":"Jahr","dashboard":"Übersicht","office":"Büros","design":"Designstudio","studio":"Spielestudio","market":"Markt","research":"Forschung","save":"Speichern"},
+  "es":{"company":"Empresa","cash":"Efectivo","fans":"Fans","year":"Año","dashboard":"Panel","office":"Oficinas","design":"Laboratorio","studio":"Estudio de juegos","market":"Mercado","research":"Investigación","save":"Guardar"},
+  "pt":{"company":"Empresa","cash":"Dinheiro","fans":"Fãs","year":"Ano","dashboard":"Painel","office":"Escritórios","design":"Laboratório","studio":"Estúdio de jogos","market":"Mercado","research":"Pesquisa","save":"Guardar"},
+  "it":{"company":"Azienda","cash":"Cassa","fans":"Fan","year":"Anno","dashboard":"Panoramica","office":"Uffici","design":"Laboratorio","studio":"Studio giochi","market":"Mercato","research":"Ricerca","save":"Salva"},
+  "nl":{"company":"Bedrijf","cash":"Saldo","fans":"Fans","year":"Jaar","dashboard":"Dashboard","office":"Kantoren","design":"Ontwerplab","studio":"Gamestudio","market":"Markt","research":"Onderzoek","save":"Opslaan"},
+  "ru":{"company":"Компания","cash":"Деньги","fans":"Поклонники","year":"Год","dashboard":"Обзор","office":"Офисы","design":"Дизайн","studio":"Игровая студия","market":"Рынок","research":"Исследования","save":"Сохранить"},
+  "tr":{"company":"Şirket","cash":"Bakiye","fans":"Hayranlar","year":"Yıl","dashboard":"Panel","office":"Ofisler","design":"Tasarım","studio":"Oyun stüdyosu","market":"Pazar","research":"Araştırma","save":"Kaydet"},
+  "ar":{"company":"الشركة","cash":"النقد","fans":"المعجبون","year":"السنة","dashboard":"لوحة التحكم","office":"المكاتب","design":"مختبر التصميم","studio":"استوديو الألعاب","market":"السوق","research":"البحث","save":"حفظ"},
+  "hi":{"company":"कंपनी","cash":"नकद","fans":"प्रशंसक","year":"वर्ष","dashboard":"डैशबोर्ड","office":"कार्यालय","design":"डिज़ाइन लैब","studio":"गेम स्टूडियो","market":"बाज़ार","research":"अनुसंधान","save":"सहेजें"},
+  "ja":{"company":"会社","cash":"資金","fans":"ファン","year":"年","dashboard":"ダッシュボード","office":"オフィス","design":"デザインラボ","studio":"ゲームスタジオ","market":"市場","research":"研究","save":"保存"},
+  "zh":{"company":"公司","cash":"资金","fans":"粉丝","year":"年份","dashboard":"仪表板","office":"办公室","design":"设计实验室","studio":"游戏工作室","market":"市场","research":"研发","save":"保存"}
+}
